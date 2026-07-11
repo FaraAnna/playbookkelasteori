@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Pensyarah Institusi TVET — Siri 1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ========================================
+   NEUMORPHISM DESIGN SYSTEM
+   Day/Night Mode with CSS Variables
+   ======================================== */
+
+:root {
+  /* Surface & Background — Clean White */
+  --bg: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-inset: #f0f2f5;
+  --bg-subtle: #f8f9fb;
+
+  /* Shadows — soft neumorphism on white */
+  --shadow-light: #ffffff;
+  --shadow-dark: rgba(0,0,0,0.08);
+  --neu-convex: 0 2px 12px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  --neu-concave: inset 0 2px 6px rgba(0,0,0,0.06);
+  --neu-flat: 0 1px 6px rgba(0,0,0,0.05);
+  --neu-pressed: inset 0 2px 5px rgba(0,0,0,0.08);
+  --neu-subtle: 0 1px 4px rgba(0,0,0,0.04);
+
+  /* Accent Colors */
+  --teal: #0D9488;
+  --teal-light: #CCFBF1;
+  --teal-dark: #134E4A;
+  --teal-muted: rgba(13,148,136,0.12);
+  --coral: #F97316;
+  --coral-light: #FFF7ED;
+  --coral-muted: rgba(249,115,22,0.12);
+  --amber: #F59E0B;
+  --amber-light: #FFFBEB;
+  --green: #10B981;
+  --slate: #334155;
+  --slate-light: #F1F5F9;
+
+  /* Text — high contrast */
+  --text: #1a1a1a;
+  --text-secondary: #4a5568;
+  --text-heading: #0f172a;
+  --text-inverse: #f7fafc;
+  --border: #e2e8f0;
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-link: #4a5568;
+  --sidebar-link-hover: var(--teal);
+  --sidebar-active-bg: var(--teal-muted);
+  --sidebar-active-text: var(--teal-dark);
+}
+
+/* ---- NIGHT MODE ---- */
+[data-theme="dark"] {
+  --bg: #121218;
+  --bg-surface: #1a1a24;
+  --bg-card: #1e1e2a;
+  --bg-sidebar: #151520;
+  --bg-inset: #111118;
+  --bg-subtle: #22222e;
+
+  --shadow-light: rgba(255,255,255,0.03);
+  --shadow-dark: rgba(0,0,0,0.4);
+  --neu-convex: 0 2px 12px rgba(0,0,0,0.3), 0 1px 4px rgba(0,0,0,0.2);
+  --neu-concave: inset 0 2px 6px rgba(0,0,0,0.3);
+  --neu-flat: 0 1px 6px rgba(0,0,0,0.25);
+  --neu-pressed: inset 0 2px 5px rgba(0,0,0,0.3);
+  --neu-subtle: 0 1px 4px rgba(0,0,0,0.2);
+
+  --teal-light: rgba(13,148,136,0.15);
+  --teal-dark: #5eead4;
+  --coral-light: rgba(249,115,22,0.12);
+  --amber-light: rgba(245,158,11,0.12);
+  --slate-light: rgba(51,65,85,0.25);
+
+  --text: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-heading: #f1f5f9;
+  --text-inverse: #1a202c;
+  --border: #2a2a3a;
+
+  --sidebar-link: #a0aec0;
+  --sidebar-link-hover: #5eead4;
+  --sidebar-active-bg: rgba(13,148,136,0.2);
+  --sidebar-active-text: #5eead4;
+}
+
+/* ---- DARK MODE — inline-style overrides ---- */
+/* Welcome gradient box */
+[data-theme="dark"] .welcome-box {
+  background: linear-gradient(135deg, rgba(13,148,136,0.15) 0%, var(--bg-card) 50%, rgba(249,115,22,0.1) 100%) !important;
+}
+
+/* Red/green paired boxes (BUKAN/IALAH, ANDAIAN/BUKTI, AI guna/jangan) */
+[data-theme="dark"] .box-red {
+  background: rgba(239,68,68,0.12) !important;
+  border-color: #EF4444 !important;
+}
+[data-theme="dark"] .box-red p,
+[data-theme="dark"] .box-red strong { color: #fca5a5 !important; }
+[data-theme="dark"] .box-red .box-label { color: #fca5a5 !important; }
+
+[data-theme="dark"] .box-green {
+  background: rgba(16,185,129,0.12) !important;
+  border-color: #10B981 !important;
+}
+[data-theme="dark"] .box-green p,
+[data-theme="dark"] .box-green strong { color: #6ee7b7 !important; }
+[data-theme="dark"] .box-green .box-label { color: #6ee7b7 !important; }
+
+/* Soalan Detektif box */
+[data-theme="dark"] .detective-box {
+  background: var(--bg-subtle) !important;
+}
+
+/* Grid stat boxes (teal-light, coral-light, amber-light bg) */
+[data-theme="dark"] [style*="background:var(--teal-light)"],
+[data-theme="dark"] [style*="background: var(--teal-light)"] {
+  color: var(--text) !important;
+}
+
+/* CQI callout */
+[data-theme="dark"] .callout-cqi .callout-title { color: #fbbf24 !important; }
+
+/* Penutup surat box */
+[data-theme="dark"] .surat-box {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .surat-box p { color: var(--text) !important; }
+[data-theme="dark"] .surat-box p[style*="color:var(--slate)"] { color: var(--text-secondary) !important; }
+
+/* Toolkit template boxes */
+[data-theme="dark"] .toolkit-template {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+
+/* AI prompt boxes in toolkit */
+[data-theme="dark"] .ai-prompt-box {
+  background: var(--bg-subtle) !important;
+}
+[data-theme="dark"] .ai-prompt-box p { color: var(--text) !important; }
+
+/* Dark mode — reading stats */
+[data-theme="dark"] .reading-stats { background: var(--bg-card); }
+[data-theme="dark"] .reading-stats .stat-bar { background: rgba(148,163,184,0.15); }
+
+/* Dark mode — chapter teaser */
+[data-theme="dark"] .chapter-teaser { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); }
+
+/* Checklist table in toolkit */
+[data-theme="dark"] .toolkit-template table td,
+[data-theme="dark"] .toolkit-template table th { color: var(--text) !important; }
+
+/* Timescale boxes */
+[data-theme="dark"] [style*="color:#92400E"] { color: #fbbf24 !important; }
+[data-theme="dark"] [style*="color:#C2410C"] { color: #fb923c !important; }
+
+/* Usage guide box */
+.usage-guide {
+  background: var(--bg-card);
+  box-shadow: var(--neu-flat);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--amber);
+  transition: background 0.4s;
+}
+.usage-guide h3 { color: var(--amber); margin-top: 0; font-size: 1rem; }
+[data-theme="dark"] .usage-guide h3 { color: #fbbf24; }
+.usage-guide .key-badge {
+  display: inline-block;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.1rem 0.5rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+body {
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  box-shadow: 2px 0 8px rgba(0,0,0,0.03);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), background 0.4s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-header {
+  padding: 1.8rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+
+.sidebar-header .sidebar-sub {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0.8rem 0;
+  list-style: none;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 0.55rem 1.5rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sidebar-link);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+  color: var(--sidebar-link-hover);
+  background: var(--bg-subtle);
+  border-left-color: var(--teal);
+}
+
+.sidebar-nav a.active {
+  color: var(--sidebar-active-text);
+  background: var(--sidebar-active-bg);
+  border-left-color: var(--teal);
+  font-weight: 700;
+}
+
+.sidebar-nav .nav-chapter {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding-left: 2.2rem;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ========================================
+   THEME TOGGLE
+   ======================================== */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 200;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  box-shadow: var(--neu-convex);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transition: box-shadow 0.3s, background 0.4s;
+  color: var(--text);
+}
+
+.theme-toggle:hover {
+  box-shadow: var(--neu-flat);
+}
+
+.theme-toggle:active {
+  box-shadow: var(--neu-pressed);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon { pointer-events: none; }
+
+[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+
+/* ========================================
+   ACCESSIBILITY MODES
+   ======================================== */
+.skip-link {
+  position: fixed; top: 0.75rem; left: 50%; z-index: 3000;
+  transform: translate(-50%, -180%); padding: 0.75rem 1rem;
+  border-radius: 8px; background: #111827; color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { transform: translate(-50%, 0); }
+.sr-only {
+  position:absolute !important; width:1px !important; height:1px !important;
+  padding:0 !important; margin:-1px !important; overflow:hidden !important;
+  clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important;
+}
+
+.a11y-toggle {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1200;
+  min-height: 48px; padding: 0.7rem 1rem; border: 2px solid var(--teal);
+  border-radius: 999px; background: var(--bg-card); color: var(--text-primary);
+  box-shadow: var(--shadow-lg); font: inherit; font-weight: 700; cursor: pointer;
+}
+.a11y-toggle:hover { background: var(--teal-light); }
+.a11y-panel {
+  position: fixed; right: 1.25rem; bottom: 5rem; z-index: 1300;
+  width: min(360px, calc(100vw - 2rem)); max-height: calc(100vh - 7rem);
+  overflow-y: auto; padding: 1.25rem; border: 2px solid var(--teal);
+  border-radius: 16px; background: var(--bg-card); color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-panel-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.a11y-panel h2 { margin:0; font-size:1.15rem; }
+.a11y-close, .a11y-reset {
+  min-height:44px; border:1px solid var(--border); border-radius:8px;
+  background:var(--bg-subtle); color:var(--text-primary); font:inherit; cursor:pointer;
+}
+.a11y-close { min-width:44px; font-size:1.25rem; }
+.a11y-reset { width:100%; margin-top:0.8rem; font-weight:700; }
+.a11y-options { border:0; padding:0; margin:1rem 0 0; }
+.a11y-options legend { font-weight:600; margin-bottom:0.5rem; }
+.a11y-option {
+  display:flex; align-items:flex-start; gap:0.75rem; min-height:48px;
+  padding:0.65rem 0; border-bottom:1px solid var(--border); cursor:pointer;
+}
+.a11y-option input { width:22px; height:22px; flex:0 0 auto; margin-top:0.1rem; accent-color:var(--teal); }
+.a11y-option strong, .a11y-option small { display:block; }
+.a11y-option small { margin-top:0.15rem; color:var(--text-secondary); line-height:1.4; }
+
+:focus-visible { outline: 4px solid #F59E0B !important; outline-offset: 3px !important; }
+[data-a11y-text="large"] { font-size: 125%; }
+[data-a11y-dyslexia="true"] body,
+[data-a11y-dyslexia="true"] button,
+[data-a11y-dyslexia="true"] input { font-family: Arial, Verdana, sans-serif !important; }
+[data-a11y-dyslexia="true"] p,
+[data-a11y-dyslexia="true"] li,
+[data-a11y-dyslexia="true"] td { letter-spacing:0.045em; word-spacing:0.12em; line-height:1.9; }
+[data-a11y-contrast="true"] {
+  --bg-primary:#000; --bg-card:#000; --bg-subtle:#111; --text-primary:#fff;
+  --text-secondary:#fff; --border:#fff; --teal:#00FFFF; --teal-dark:#00FFFF;
+  --teal-light:#001F1F; --coral:#FFFF00; --coral-light:#332E00;
+  --amber:#FFFF00; --amber-light:#332E00; --slate:#fff; --slate-light:#111;
+}
+[data-a11y-contrast="true"] a { color:#00FFFF; text-decoration:underline; }
+[data-a11y-contrast="true"] .chapter-header { background:#000 !important; border:3px solid #fff; }
+[data-a11y-contrast="true"] img { border:2px solid #fff; }
+[data-a11y-focus="true"] .content-wrapper { max-width:760px; }
+[data-a11y-focus="true"] .prompt-toggle,
+[data-a11y-focus="true"] .prompt-content,
+[data-a11y-focus="true"] .chapter-number { display:none !important; }
+[data-a11y-focus="true"] p { max-width:70ch; }
+[data-a11y-motion="reduce"] *,
+[data-a11y-motion="reduce"] *::before,
+[data-a11y-motion="reduce"] *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+}
+
+/* ========================================
+   HAMBURGER (Mobile)
+   ======================================== */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: var(--neu-convex);
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: box-shadow 0.3s, background 0.4s;
+}
+
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 90;
+}
+
+.overlay.show { display: block; }
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+.main-content {
+  margin-left: var(--sidebar-width);
+  padding: 2.5rem 3rem 4rem;
+  transition: margin-left 0.35s cubic-bezier(0.4,0,0.2,1);
+  min-height: 100vh;
+}
+
+.content-wrapper {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-heading);
+  transition: color 0.3s;
+}
+h1 { font-size: 1.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.3; margin-top: 2.5rem; margin-bottom: 0.8rem; }
+h3 { font-size: 1.1rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.6rem; }
+h4 { font-size: 1rem; font-weight: 600; margin-top: 1.2rem; margin-bottom: 0.5rem; }
+
+p { margin-bottom: 0.8rem; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+/* ========================================
+   SECTIONS — BOOK MODE
+   ======================================== */
+section {
+  padding-bottom: 2rem;
+  margin-bottom: 1rem;
+  display: none;           /* hide all by default */
+  animation: pageFadeIn 0.35s ease;
+}
+
+section.active-page {
+  display: block;           /* show only active */
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+section + section {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* ========================================
+   PAGE NAVIGATION (prev / next)
+   ======================================== */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  gap: 1rem;
+}
+
+.page-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: var(--neu-convex);
+  border: none;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: box-shadow 0.2s, background 0.3s, color 0.3s;
+  min-height: 48px;
+}
+
+.page-nav-btn:hover {
+  box-shadow: var(--neu-flat);
+  color: var(--teal);
+}
+
+.page-nav-btn:active {
+  box-shadow: var(--neu-pressed);
+}
+
+.page-nav-btn.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.page-nav-btn .arrow { font-size: 1.1rem; }
+
+.page-nav-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  flex: 1;
+}
+
+/* ========================================
+   PAGE PROGRESS BAR
+   ======================================== */
+.page-progress {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 3px;
+  background: var(--bg-inset);
+  z-index: 150;
+  transition: left 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+.page-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--coral));
+  border-radius: 0 2px 2px 0;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 860px) {
+  .page-progress { left: 0; }
+}
+
+/* ========================================
+   COVER / HERO
+   ======================================== */
+#cover {
+  border-top: none;
+}
+
+.cover-inner {
+  background: var(--bg-card);
+  box-shadow: var(--neu-convex);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.cover-inner .series-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1rem;
+}
+
+.cover-inner h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  color: var(--text-heading);
+}
+
+.cover-inner .subtitle {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.cover-inner .subtitle em {
+  font-style: normal;
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.cover-inner .tagline {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 1rem;
+}
+
+.cover-inner .publisher {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.cover-inner .year {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+/* ========================================
+   CHAPTER HEADERS
+   ======================================== */
+.chapter-header {
+  background: var(--bg-card);
+  box-shadow: var(--neu-convex);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+.chapter-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--teal);
+  opacity: 0.3;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.chapter-header h1 {
+  font-size: 1.5rem;
+  color: var(--text-heading);
+  margin-bottom: 0.5rem;
+}
+
+.chapter-header .chapter-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Chapter headers with custom bg (toolkit, penutup) */
+.chapter-header[style*="background"] {
+  box-shadow: none;
+}
+
+/* ========================================
+   NEU CARDS — generic neumorphic card
+   ======================================== */
+.neu-card {
+  background: var(--bg-card);
+  box-shadow: var(--neu-flat);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+/* ========================================
+   QUOTE
+   ======================================== */
+.opening-quote {
+  background: var(--bg-card);
+  box-shadow: var(--neu-flat);
+  border-left: 4px solid var(--teal);
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 12px 12px 0;
+  transition: background 0.4s;
+}
+.opening-quote p {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--teal);
+  margin-bottom: 0.3rem;
+}
+[data-theme="dark"] .opening-quote p { color: #5eead4; }
+.opening-quote .attribution {
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+/* ========================================
+   NARRATIVE
+   ======================================== */
+.narrative {
+  background: var(--bg-card);
+  box-shadow: var(--neu-flat);
+  border-radius: 16px;
+  padding: 1.5rem 1.8rem;
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--slate);
+  position: relative;
+  transition: background 0.4s;
+}
+.narrative::before {
+  content: '\1F4D6';
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  background: var(--bg);
+  padding: 0 6px;
+  font-size: 1.2rem;
+  transition: background 0.4s;
+}
+.narrative p { color: var(--text); }
+.narrative em { color: var(--teal); }
+[data-theme="dark"] .narrative em { color: #5eead4; }
+
+/* ========================================
+   CALLOUT BOXES
+   ======================================== */
+.callout {
+  background: var(--bg-card);
+  box-shadow: var(--neu-subtle);
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.2rem 0;
+  position: relative;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.callout-icon { font-size: 1.1rem; margin-right: 0.5rem; }
+.callout-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.callout p, .callout li { font-size: 0.95rem; }
+
+.callout-happening { border-left: 4px solid var(--coral); }
+.callout-happening .callout-title { color: var(--coral); }
+
+.callout-action { border-left: 4px solid var(--green); }
+.callout-action .callout-title { color: var(--green); }
+.callout-action ul { list-style: none; padding: 0; }
+.callout-action li { padding: 0.25rem 0 0.25rem 1.5rem; position: relative; }
+.callout-action li::before { content: '\2610'; position: absolute; left: 0; color: var(--green); }
+
+.callout-digital { border-left: 4px solid #3B82F6; }
+.callout-digital .callout-title { color: #3B82F6; }
+
+.callout-pause { border-left: 4px solid #7C3AED; }
+.callout-pause .callout-title { color: #7C3AED; }
+.callout-pause p { font-style: italic; }
+
+.callout-evidence { border-left: 4px solid var(--teal); }
+.callout-evidence .callout-title { color: var(--teal); }
+
+/* ========================================
+   TRANSITION
+   ======================================== */
+.transition {
+  margin: 2rem 0 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-card);
+  box-shadow: var(--neu-subtle);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: var(--teal);
+  font-weight: 500;
+  border-left: 3px solid var(--teal);
+  transition: background 0.4s;
+}
+[data-theme="dark"] .transition { color: #5eead4; }
+
+/* ========================================
+   VISUAL PLACEHOLDER (neumorphic image card)
+   ======================================== */
+.visual-placeholder {
+  background: var(--bg-card);
+  box-shadow: var(--neu-convex);
+  border-radius: 16px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  border: none;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+.visual-placeholder img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+.visual-caption {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: center;
+  font-style: italic;
+  margin-top: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.video-feature {
+  margin: 2rem 0; padding: 1rem; border: 1px solid var(--border);
+  border-radius: 14px; background: var(--bg-card); box-shadow: var(--shadow-sm);
+}
+.video-feature iframe {
+  display:block; width:100%; aspect-ratio:16 / 9; height:auto;
+  border:0; border-radius:10px; background:#000;
+}
+.video-feature figcaption {
+  margin-top:0.75rem; color:var(--text-secondary); font-size:0.9rem; line-height:1.6;
+}
+[data-a11y-contrast="true"] .video-feature { border:2px solid #fff; }
+
+/* ========================================
+   AI PROMPT TOGGLE
+   ======================================== */
+.prompt-toggle {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--coral);
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  user-select: none;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--neu-subtle);
+  transition: box-shadow 0.2s, background 0.4s;
+}
+.prompt-toggle:hover { box-shadow: var(--neu-pressed); }
+.prompt-content { display: none; margin-top: 0.8rem; }
+.prompt-content.show { display: block; }
+
+.visual-prompt {
+  background: #1E293B;
+  color: #E2E8F0;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  font-size: 0.78rem;
+  font-family: 'Source Code Pro', 'Fira Code', monospace;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: auto;
+}
+.visual-prompt::before {
+  content: 'AI PROMPT';
+  position: absolute;
+  top: 0; right: 0;
+  background: var(--coral);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 0 10px 0 6px;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   TABLES
+   ======================================== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  background: var(--bg-card);
+  box-shadow: var(--neu-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+th {
+  background: var(--teal);
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  text-align: left;
+}
+td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--bg-subtle); }
+
+/* ========================================
+   LISTS
+   ======================================== */
+ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+li { margin-bottom: 0.3rem; }
+
+/* ========================================
+   DIVIDER
+   ======================================== */
+.divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 2rem 0;
+}
+
+/* ========================================
+   ANALOGY BOX
+   ======================================== */
+.analogy {
+  background: var(--bg-card);
+  box-shadow: var(--neu-flat);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 14px 14px 0;
+  padding: 1.3rem 1.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+  transition: background 0.4s;
+}
+.analogy::before {
+  content: '\1F50D';
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  background: var(--bg);
+  padding: 0 6px;
+  font-size: 1.2rem;
+  transition: background 0.4s;
+}
+.analogy h3 { color: #b45309; margin-top: 0.5rem; }
+[data-theme="dark"] .analogy h3 { color: #fbbf24; }
+
+/* ========================================
+   LENSA CARDS
+   ======================================== */
+.lensa-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.lensa-card {
+  background: var(--bg-card);
+  box-shadow: var(--neu-subtle);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.lensa-card h4 { font-size: 0.95rem; margin-bottom: 0.5rem; margin-top: 0; }
+.lensa-a { border-left: 4px solid var(--teal); }
+.lensa-a h4 { color: var(--teal); }
+.lensa-b { border-left: 4px solid var(--coral); }
+.lensa-b h4 { color: var(--coral); }
+.lensa-c { border-left: 4px solid var(--amber); }
+.lensa-c h4 { color: #b45309; }
+[data-theme="dark"] .lensa-c h4 { color: #fbbf24; }
+.lensa-d { border-left: 4px solid var(--slate); }
+.lensa-d h4 { color: var(--text-secondary); }
+
+/* ========================================
+   CASE STUDY
+   ======================================== */
+.case-study {
+  background: var(--bg-card);
+  box-shadow: var(--neu-subtle);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  margin: 1.2rem 0;
+  transition: background 0.4s;
+}
+.case-study h4 { color: var(--teal); margin-top: 0; }
+.case-diagnosis {
+  background: var(--teal-muted);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+.case-diagnosis strong { color: var(--teal); }
+
+/* ========================================
+   TIER SYSTEM
+   ======================================== */
+.tier {
+  background: var(--bg-card);
+  box-shadow: var(--neu-flat);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  margin: 1rem 0;
+  border-left: 5px solid;
+  transition: background 0.4s;
+}
+.tier-1 { border-color: var(--teal); }
+.tier-1 h4 { color: var(--teal); }
+.tier-2 { border-color: var(--amber); }
+.tier-2 h4 { color: #b45309; }
+[data-theme="dark"] .tier-2 h4 { color: #fbbf24; }
+.tier-3 { border-color: var(--coral); }
+.tier-3 h4 { color: var(--coral); }
+
+/* ========================================
+   INTERVENTION ITEM
+   ======================================== */
+.intervention {
+  margin: 1rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  box-shadow: var(--neu-subtle);
+  transition: background 0.4s;
+}
+.intervention h5 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 0.5rem;
+}
+[data-theme="dark"] .intervention h5 { color: #5eead4; }
+.intervention .what, .intervention .why, .intervention .how {
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.intervention .label-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 0.3rem;
+}
+.tag-what { background: var(--teal-muted); color: var(--teal); }
+.tag-why { background: rgba(245,158,11,0.15); color: #b45309; }
+[data-theme="dark"] .tag-why { color: #fbbf24; }
+.tag-how { background: rgba(59,130,246,0.12); color: #3B82F6; }
+
+/* ========================================
+   FRAMEWORK REMINDER
+   ======================================== */
+.framework-reminder {
+  background: var(--teal);
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.5rem 1.8rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  box-shadow: var(--neu-convex);
+}
+.framework-reminder .flow {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 2;
+}
+.framework-reminder .flow span {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  margin: 0.2rem;
+  font-size: 0.85rem;
+}
+.framework-reminder .arrow { color: var(--coral); font-weight: 700; }
+
+/* ========================================
+   TOOLKIT
+   ======================================== */
+.toolkit-item {
+  background: var(--bg-card);
+  box-shadow: var(--neu-subtle);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  margin: 1.2rem 0;
+  transition: background 0.4s;
+}
+.toolkit-item h3 { color: var(--teal); margin-top: 0; }
+
+/* ========================================
+   NOTA AKHIR
+   ======================================== */
+#nota-akhir {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+/* ========================================
+   ENGAGEMENT — Cover animation & hooks
+   ======================================== */
+
+/* Cover entrance animation */
+@keyframes coverSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes coverFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+#cover .cover-inner > * {
+  animation: coverSlideUp 0.6s ease-out both;
+}
+#cover .cover-inner > *:nth-child(1) { animation-delay: 0.1s; }
+#cover .cover-inner > *:nth-child(2) { animation-delay: 0.25s; }
+#cover .cover-inner > *:nth-child(3) { animation-delay: 0.35s; }
+#cover .cover-inner > *:nth-child(4) { animation-delay: 0.45s; }
+#cover .cover-inner > *:nth-child(5) { animation-delay: 0.55s; }
+#cover .cover-inner > *:nth-child(6) { animation-delay: 0.6s; }
+#cover .cover-inner > *:nth-child(7) { animation-delay: 0.65s; }
+#cover .cover-inner > *:nth-child(8) { animation-delay: 0.7s; }
+
+/* CTA Button — Mula Membaca */
+.cta-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--coral) 0%, #E85D04 100%);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 15px rgba(249,115,22,0.35);
+  transition: all 0.3s ease;
+  animation: coverFadeIn 0.8s ease-out 0.9s both;
+}
+.cta-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(249,115,22,0.5);
+}
+.cta-start:active { transform: translateY(0); }
+.cta-start .cta-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.cta-start:hover .cta-arrow { transform: translateX(4px); }
+
+/* Chapter preview cards on cover */
+.chapter-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  animation: coverFadeIn 0.8s ease-out 1s both;
+}
+@media (max-width: 600px) {
+  .chapter-preview-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.chapter-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 0.7rem 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.chapter-card:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.25);
+}
+.chapter-card .cc-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--coral);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.chapter-card .cc-title {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.85);
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+
+/* Reading stats on sidebar */
+.reading-stats {
+  padding: 0.6rem 0.8rem;
+  margin: 0.5rem 0.8rem;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  font-size: 0.7rem;
+  color: var(--slate-light);
+  text-align: center;
+}
+.reading-stats .stat-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(148,163,184,0.2);
+  border-radius: 2px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+.reading-stats .stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--coral));
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* Sidebar nav hover enhancement */
+.sidebar-nav a {
+  position: relative;
+}
+.sidebar-nav a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background: var(--coral);
+  border-radius: 0 2px 2px 0;
+  transition: transform 0.2s ease;
+}
+.sidebar-nav a:hover::before,
+.sidebar-nav a.active::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+/* Tooltip teaser on chapter headers */
+.chapter-teaser {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.1);
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  margin-top: 0.5rem;
+  animation: coverFadeIn 0.5s ease;
+}
+
+/* ========================================
+   RESPONSIVE — mobile sidebar
+   ======================================== */
+@media (max-width: 860px) {
+  .hamburger { display: flex; }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 4rem 1.2rem 3rem;
+  }
+
+  .lensa-grid { grid-template-columns: 1fr; }
+
+  .theme-toggle {
+    top: 1rem;
+    right: 1rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  html { font-size: 15px; }
+  .cover-inner { padding: 1.5rem 1.2rem; }
+  .chapter-header { padding: 1.5rem 1rem; }
+  .main-content { padding: 3.5rem 0.8rem 2rem; }
+}
+
+/* ========================================
+   PRINT
+   ======================================== */
+@media print {
+  /* Hide UI controls */
+  .sidebar, .hamburger, .overlay, .theme-toggle,
+  .a11y-toggle, .a11y-panel, .skip-link,
+  .page-nav, .page-progress, .prompt-toggle,
+  .usage-guide, .cta-start, .chapter-preview-grid,
+  .reading-stats { display: none !important; }
+
+  /* Layout reset */
+  .main-content { margin-left: 0 !important; max-width: 100% !important; padding: 0 1cm !important; }
+  .content-wrapper { max-width: 100% !important; }
+  body { background: white !important; color: black !important; }
+
+  /* Show ALL sections */
+  section { display: block !important; animation: none !important; }
+
+  /* Force light-mode colors for print */
+  * { color: black !important; }
+  h1, h2, h3, h4, h5 { color: #1a1a1a !important; }
+  .chapter-number { color: rgba(0,0,0,0.15) !important; }
+  a { color: #0D9488 !important; text-decoration: underline !important; }
+  th { background: #0D9488 !important; color: white !important; }
+  td { color: black !important; }
+  .callout-title span, .callout-title { color: #333 !important; }
+  .opening-quote p { color: #0D9488 !important; }
+  .narrative em { color: #0D9488 !important; }
+  .framework-reminder { background: #0D9488 !important; }
+  .framework-reminder, .framework-reminder * { color: white !important; }
+
+  /* Backgrounds for print */
+  .cover-inner, .chapter-header, .neu-card, .callout, .analogy,
+  .narrative, .case-study, .tier, .intervention, .lensa-card,
+  .toolkit-item, .opening-quote, .transition {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  .welcome-box { background: #f8f9fa !important; }
+  .box-red { background: #fff5f5 !important; }
+  .box-red p { color: #991B1B !important; }
+  .box-green { background: #f0fff4 !important; }
+  .box-green p { color: #166534 !important; }
+
+  /* Chapter breaks */
+  .chapter-header { page-break-before: always; }
+  .chapter-header[style*="background"] { background: #f0f0f0 !important; }
+  .chapter-header[style*="background"] h1 { color: #1a1a1a !important; }
+  .chapter-header[style*="background"] .chapter-subtitle { color: #666 !important; }
+
+  /* Keep things together */
+  .visual-placeholder, .callout, .case-study, .tier,
+  .intervention, table { break-inside: avoid; }
+  .prompt-content { display: none !important; }  /* hide AI prompts in print */
+
+  /* Images */
+  img { max-width: 100% !important; }
+  .video-feature { display: none !important; }  /* can't print video */
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#kandungan-utama">Langkau ke kandungan utama</a>
+
+<!-- ========================================
+     SIDEBAR
+     ======================================== -->
+<button class="hamburger" id="hamburger" aria-label="Buka menu kandungan" aria-expanded="false" aria-controls="sidebar">
+  <span></span><span></span><span></span>
+</button>
+<div class="overlay" id="overlay"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Playbook Pensyarah<br>Institusi TVET</h2>
+    <p class="sidebar-sub">Siri 1 &middot; Isu Kognitif</p>
+  </div>
+  <ul class="sidebar-nav" id="sidebar-nav">
+    <li><a href="#cover">Muka Depan</a></li>
+    <li><a href="#selamat-datang">Selamat Datang</a></li>
+    <li><a href="#mengenai-siri">Mengenai Siri</a></li>
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#bab-1">Bab 1 &mdash; Kisah</a></li>
+    <li><a href="#bab-2">Bab 2 &mdash; Mengapa</a></li>
+    <li><a href="#bab-3">Bab 3 &mdash; Detektif</a></li>
+    <li><a href="#bab-4">Bab 4 &mdash; Bukti</a></li>
+    <li><a href="#bab-5">Bab 5 &mdash; Refleksi</a></li>
+    <li><a href="#bab-6">Bab 6 &mdash; Intervensi</a></li>
+    <li><a href="#bab-7">Bab 7 &mdash; Digital</a></li>
+    <li><a href="#bab-8">Bab 8 &mdash; Kitaran</a></li>
+    <li><a href="#toolkit">Toolkit</a></li>
+    <li><a href="#penutup">Penutup</a></li>
+    <li><a href="#rujukan">Rujukan</a></li>
+    <li><a href="#nota-akhir">Nota Akhir</a></li>
+  </ul>
+  <div class="reading-stats" id="reading-stats">
+    <span id="reading-label">Bacaan: 0 / 16</span>
+    <div class="stat-bar"><div class="stat-fill" id="stat-fill"></div></div>
+  </div>
+  <div class="sidebar-footer">&copy; 2026 Institusi TVET</div>
+</nav>
+
+<!-- ========================================
+     THEME TOGGLE
+     ======================================== -->
+<button class="theme-toggle" id="theme-toggle" aria-label="Tukar mod cerah atau gelap" title="Tukar mod cerah atau gelap">
+  <span class="icon-sun">&#9788;</span>
+  <span class="icon-moon">&#9790;</span>
+</button>
+
+<!-- ACCESSIBILITY CONTROLS -->
+<button class="a11y-toggle" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="a11y-panel">
+  <span aria-hidden="true">♿</span> Kebolehcapaian
+</button>
+<div class="a11y-panel" id="a11y-panel" role="region" aria-labelledby="a11y-title" hidden>
+  <div class="a11y-panel-header">
+    <h2 id="a11y-title">Mod Kebolehcapaian</h2>
+    <button class="a11y-close" id="a11y-close" type="button" aria-label="Tutup panel kebolehcapaian">×</button>
+  </div>
+  <p style="margin:0.6rem 0 0; font-size:0.9rem;">Pilih satu atau beberapa bantuan mengikut keperluan anda.</p>
+  <fieldset class="a11y-options">
+    <legend>Pilihan paparan dan bacaan</legend>
+    <label class="a11y-option">
+      <input type="checkbox" id="a11y-text" data-a11y-setting="text">
+      <span><strong>Teks besar</strong><small>Membesarkan semua teks dan kawalan.</small></span>
+    </label>
+    <label class="a11y-option">
+      <input type="checkbox" id="a11y-dyslexia" data-a11y-setting="dyslexia">
+      <span><strong>Mesra disleksia</strong><small>Fon lebih jelas dengan jarak huruf, perkataan dan baris yang luas.</small></span>
+    </label>
+    <label class="a11y-option">
+      <input type="checkbox" id="a11y-contrast" data-a11y-setting="contrast">
+      <span><strong>Kontras tinggi</strong><small>Warna hitam, putih, sian dan kuning yang lebih ketara.</small></span>
+    </label>
+    <label class="a11y-option">
+      <input type="checkbox" id="a11y-focus" data-a11y-setting="focus">
+      <span><strong>Fokus bacaan</strong><small>Mengecilkan lebar bacaan dan menyembunyikan elemen hiasan.</small></span>
+    </label>
+    <label class="a11y-option">
+      <input type="checkbox" id="a11y-motion" data-a11y-setting="motion">
+      <span><strong>Kurangkan pergerakan</strong><small>Mematikan animasi dan peralihan paparan.</small></span>
+    </label>
+  </fieldset>
+  <button class="a11y-reset" id="a11y-reset" type="button">Tetapkan semula semua</button>
+  <p id="a11y-status" class="sr-only" aria-live="polite"></p>
+</div>
+
+<!-- ========================================
+     MAIN CONTENT
+     ======================================== -->
+<div class="page-progress"><div class="page-progress-bar" id="page-progress-bar"></div></div>
+<main class="main-content" id="kandungan-utama" tabindex="-1">
+<div class="content-wrapper">
+
+<!-- ============================================================ -->
+<section id="cover">
+<!-- COVER PAGE -->
+<!-- ============================================================ -->
+<div class="cover-inner">
+
+<div class="visual-placeholder" style="border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); width: 100%; margin-bottom: 2rem;">
+<img src="https://iili.io/C0LxnDP.png" alt="V01" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<span class="prompt-toggle" style="color: #FCD34D;" onclick="togglePrompt('p-v01')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v01">
+<div class="visual-prompt" style="background: rgba(0,0,0,0.3);">Clean modern flat illustration of an abstract bridge connecting two sides on an A4 portrait cover. Left side represents practical skills — abstract shapes of hands, tools, gears, workshop machinery in warm teal (#0D9488) tones. Right side represents theoretical knowledge — abstract shapes of books, exam papers, lightbulbs, formulas in coral (#F97316) tones. The bridge is a bold geometric arc connecting both sides, symbolising the gap this playbook addresses. At the top, large bold sans-serif text: "PLAYBOOK PENSYARAH INSTITUSI TVET". Below the bridge, subtitle in elegant font: "Bila Pelajar Boleh Buat, Tetapi Tidak Boleh Jawab". Bottom of cover: "Siri 1 · Edisi Pertama · 2026" and small text "Institusi TVET". Minimalist premium publication style, solid light background with subtle gradient. Color palette: teal (#0D9488), coral (#F97316), slate (#334155), white. Aspect ratio 1:1.414</div>
+</div>
+</div>
+
+<p class="series-tag">Playbook Pensyarah Institusi TVET · Siri 1</p>
+<h1>"Bila Pelajar Boleh Buat,<br>Tetapi Tidak Boleh Jawab"</h1>
+<p class="subtitle">Panduan Berasaskan Bukti untuk Memperkukuh Penguasaan Teori melalui <em>Diagnosis Pembelajaran, Penilaian Formatif, Refleksi</em> dan <em>Penambahbaikan Pengajaran</em></p>
+<p class="tagline">Edisi Pertama · 2026</p>
+<p class="publisher">Institusi TVET</p>
+<p class="year">© 2026</p>
+<p style="font-size:0.72rem;color:rgba(255,255,255,0.45);margin-top:1.2rem;letter-spacing:0.03em;">Direka oleh Farah Suhana Mansor · Dibangunkan dengan bantuan AI</p>
+
+<button class="cta-start" onclick="document.querySelector('.sidebar-nav a[href=\'#selamat-datang\']').click()">Mula Membaca <span class="cta-arrow">→</span></button>
+
+<div class="chapter-preview-grid">
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-1\']').click()"><div class="cc-num">Bab 1</div><div class="cc-title">Masalah Sebenar</div></div>
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-2\']').click()"><div class="cc-num">Bab 2</div><div class="cc-title">Mengapa Ini Berlaku?</div></div>
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-3\']').click()"><div class="cc-num">Bab 3</div><div class="cc-title">Diagnosis 3 Lensa</div></div>
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-4\']').click()"><div class="cc-num">Bab 4</div><div class="cc-title">Bukti dalam Kelas</div></div>
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-5\']').click()"><div class="cc-num">Bab 5</div><div class="cc-title">Refleksi Pensyarah</div></div>
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-6\']').click()"><div class="cc-num">Bab 6</div><div class="cc-title">Ubah Pengajaran</div></div>
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-7\']').click()"><div class="cc-num">Bab 7</div><div class="cc-title">AI Sebagai Pembantu</div></div>
+<div class="chapter-card" onclick="document.querySelector('.sidebar-nav a[href=\'#bab-8\']').click()"><div class="cc-num">Bab 8</div><div class="cc-title">Kitaran Lengkap</div></div>
+</div>
+</div>
+
+<div class="usage-guide">
+<h3>📖 Cara Menggunakan Buku Interaktif Ini</h3>
+<p style="font-size:0.9rem;margin-bottom:0.8rem;">Playbook ini berfungsi seperti buku digital — setiap bab dipaparkan satu per satu.</p>
+<table style="font-size:0.85rem;box-shadow:none;margin:0;">
+<tr><th style="width:40%;">Tindakan</th><th>Cara</th></tr>
+<tr><td>Tukar halaman</td><td>Klik tajuk bab di panel kiri, atau gunakan butang <strong>← Sebelum</strong> / <strong>Seterusnya →</strong> di bawah setiap halaman</td></tr>
+<tr><td>Navigasi papan kekunci</td><td>Tekan <span class="key-badge">←</span> <span class="key-badge">→</span> untuk bergerak antara halaman</td></tr>
+<tr><td>Mod gelap / cerah</td><td>Klik butang ☀ / ☽ di penjuru atas kanan</td></tr>
+<tr><td>Kebolehcapaian</td><td>Klik butang <strong>♿ Kebolehcapaian</strong> di penjuru bawah kanan untuk teks besar, kontras tinggi, mesra disleksia dan lain-lain</td></tr>
+<tr><td>Cetak</td><td>Tekan <span class="key-badge">Ctrl+P</span> atau <span class="key-badge">⌘+P</span> — semua bab akan dipaparkan untuk cetakan</td></tr>
+<tr><td>Lihat AI Prompt</td><td>Klik <strong>▶ Lihat AI Prompt</strong> di bawah setiap visual untuk melihat arahan yang digunakan</td></tr>
+</table>
+</div>
+
+</section>
+
+<!-- ============================================================ -->
+<section id="selamat-datang">
+<!-- HAKCIPTA -->
+<!-- ============================================================ -->
+<h2 style="margin-top:3rem;">Hakcipta</h2>
+<p>© 2026 Institusi TVET.</p>
+<p>Hak cipta terpelihara. Tiada bahagian daripada playbook ini boleh diterbitkan semula, disimpan dalam sistem capaian, atau dipindahkan dalam apa-apa bentuk tanpa kebenaran bertulis daripada penerbit.</p>
+<p><strong>Cetakan pertama:</strong> 2026<br>
+<strong>Siri:</strong> Playbook Pensyarah Institusi TVET — Siri 1</p>
+<p style="margin-top: 2rem; font-style: italic; color: var(--text-secondary);">Playbook ini bukan dokumen dasar atau arahan rasmi. Ia ialah panduan pengajaran yang dibina untuk membantu pensyarah membuat keputusan berasaskan bukti di dalam kelas mereka sendiri.</p>
+
+<hr class="divider" style="margin-top: 4rem;">
+
+<h2>Selamat Datang</h2>
+
+<div class="welcome-box" style="background:linear-gradient(135deg, var(--teal-light) 0%, #FFFFFF 50%, var(--coral-light) 100%); border-radius:16px; padding:2.5rem; margin:1rem 0;">
+<p style="font-size:1.15rem; font-weight:600; color:var(--teal-dark); margin-bottom:1rem;">Hai, pensyarah.</p>
+<p>Anda tahu perasaan itu — pelajar anda cemerlang di bengkel, tangan cekap, prosedur lancar. Namun, apabila tiba peperiksaan teori, kertas jawapan mereka hampir kosong.</p>
+<p>Anda tidak bersendirian. Ini bukan masalah anda sahaja. Corak ini sering dibincangkan oleh pensyarah di institusi TVET — di koridor, di bilik pensyarah dan dalam kumpulan WhatsApp.</p>
+<p>Oleh itu, kami membina playbook ini. Bukan arahan daripada pihak atasan. Bukan manual kualiti. Sebaliknya, sebuah panduan — daripada pensyarah, untuk pensyarah.</p>
+<p>Di dalamnya, anda akan mengikuti kisah Puan Aisyah. Beliau bukan wira. Beliau pensyarah biasa yang mula bertanya <em>"mengapa?"</em> dan tidak berhenti sehingga menemukan jawapan.</p>
+<p>Anda tidak perlu baca semua dalam satu malam. Ambil satu bab. Cuba satu teknik. Lihat apa yang berubah.</p>
+<p style="font-size:1.1rem; font-weight:700; color:var(--coral); margin-top:1.5rem;">Selamat membaca. Selamat menyiasat. Selamat mengajar.</p>
+
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="mengenai-siri">
+<!-- MENGENAI SIRI + CARA GUNA -->
+<!-- ============================================================ -->
+<h2>Mengenai Siri Ini</h2>
+<p><strong>Playbook Pensyarah Institusi TVET</strong> ialah siri panduan praktikal untuk pensyarah institusi TVET. Setiap edisi menangani satu isu pengajaran yang nyata, dengan pendekatan berasaskan bukti dan boleh dilaksanakan segera.</p>
+<p><strong>Siri 1</strong> memberi tumpuan kepada jurang antara penguasaan amali dan pencapaian teori — fenomena yang sering dilaporkan oleh pensyarah di seluruh institusi TVET.</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+<div class="box-red" style="background: #FEF2F2; border-radius: 8px; padding: 1rem;">
+<p style="font-weight: 700; color: #991B1B; font-size: 0.85rem; margin-bottom: 0.4rem;">Siri ini BUKAN:</p>
+<p style="font-size: 0.85rem; margin: 0;">Dokumen audit atau pematuhan · Manual kualiti atau CQI · Buku teks akademik</p>
+</div>
+<div class="box-green" style="background: #F0FDF4; border-radius: 8px; padding: 1rem;">
+<p style="font-weight: 700; color: #166534; font-size: 0.85rem; margin-bottom: 0.4rem;">Siri ini IALAH:</p>
+<p style="font-size: 0.85rem; margin: 0;">Panduan pengajaran praktikal · Alat diagnosis pembelajaran · Sumber refleksi profesional · Pemangkin penambahbaikan berasaskan bukti</p>
+</div>
+</div>
+
+<div class="callout callout-evidence" style="margin-top: 1rem;">
+<p><strong>Kedudukan playbook ini:</strong> Playbook ini membantu anda menghasilkan <em>bukti pembelajaran</em> yang boleh digunakan dalam CQI — tetapi playbook ini sendiri bukan dokumen CQI.</p>
+</div>
+
+<hr class="divider">
+
+<h2>Cara Menggunakan Playbook Ini</h2>
+<p>Playbook ini disusun seperti perjalanan. Anda tidak perlu membaca dari awal hingga akhir dalam satu duduk — tetapi anda perlu memahami aliran perjalanannya.</p>
+
+<h3>Aliran Perjalanan</h3>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iiISI.png" alt="V02" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Aliran Perjalanan Playbook — 8 Langkah</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v02')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v02">
+<div class="visual-prompt">Clean flat infographic horizontal flowchart showing 8 sequential steps from left to right. Each step is a colored rounded rectangle with a minimal icon inside and a label below. Step 1: question mark icon, label "Bab 1 — Kisah". Step 2: magnifying glass icon, label "Bab 2 — Mengapa". Step 3: detective badge icon, label "Bab 3 — Detektif". Step 4: clipboard with checkmark icon, label "Bab 4 — Bukti". Step 5: mirror icon, label "Bab 5 — Refleksi". Step 6: first-aid/toolkit icon, label "Bab 6 — Intervensi". Step 7: smartphone icon, label "Bab 7 — Digital". Step 8: circular arrows icon, label "Bab 8 — Kitaran". Steps connected by thin arrows. Alternating teal and coral colored nodes on white background. Modern educational infographic design. Aspect ratio 3:1</div>
+</div>
+</div>
+
+<table>
+<tr><th>Bab</th><th>Anda akan...</th></tr>
+<tr><td><strong>Bab 1</strong></td><td>Mengenali situasi anda dalam kisah Puan Aisyah</td></tr>
+<tr><td><strong>Bab 2</strong></td><td>Memahami mengapa jurang Penilaian Berterusan (PB) – Penilaian Akhir (PA) berlaku</td></tr>
+<tr><td><strong>Bab 3</strong></td><td>Belajar menjadi detektif pembelajaran</td></tr>
+<tr><td><strong>Bab 4</strong></td><td>Mengumpul bukti melalui refleksi pelajar dan penilaian formatif</td></tr>
+<tr><td><strong>Bab 5</strong></td><td>Membuat refleksi pensyarah berdasarkan bukti</td></tr>
+<tr><td><strong>Bab 6</strong></td><td>Memilih intervensi yang tepat untuk masalah yang tepat</td></tr>
+<tr><td><strong>Bab 7</strong></td><td>Menggunakan teknologi digital sebagai pemangkin</td></tr>
+<tr><td><strong>Bab 8</strong></td><td>Melihat kitaran penambahbaikan pengajaran secara menyeluruh</td></tr>
+</table>
+
+<!-- ============================================================ -->
+</section>
+<section id="framework">
+<!-- FRAMEWORK + IKON PANDUAN -->
+<!-- ============================================================ -->
+<h3>Kerangka Utama</h3>
+<p>Satu kerangka muncul berulang kali sepanjang playbook ini. Kerangka ini ialah nadi kepada segala yang akan anda baca:</p>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C1J9XxS.png" alt="V03a" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<span class="prompt-toggle" onclick="togglePrompt('p-v03a')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v03a">
+<div class="visual-prompt">Clean flat circular diagram with 6 nodes arranged in a circle, connected by curved arrows forming a continuous cycle. Node 1 (top, coral): "Penilaian Formatif". Node 2 (top-right, teal): "Refleksi Pelajar". Node 3 (right, amber): "Evidence of Learning". Node 4 (bottom, slate): "Refleksi Pensyarah". Node 5 (bottom-left, green): "Teaching Improvement". Node 6 (left, light teal): "Next Lesson". Arrows flow clockwise between nodes. Center of the circle has a subtle infinity symbol. White background, modern premium infographic style. Each node is a rounded rectangle or circle with the label text inside. Aspect ratio 1:1</div>
+</div>
+</div>
+
+<div class="framework-reminder">
+<div class="flow">
+<span>Penilaian Formatif</span> <span class="arrow">→</span>
+<span>Refleksi Pelajar</span> <span class="arrow">→</span>
+<span>Bukti Pembelajaran</span> <span class="arrow">→</span>
+<span>Refleksi Pensyarah</span> <span class="arrow">→</span>
+<span>Penambahbaikan Pengajaran</span> <span class="arrow">→</span>
+<span>Kelas Seterusnya</span> <span class="arrow">→</span>
+<span style="opacity:0.6;">(ulang)</span>
+</div>
+</div>
+
+<h3 style="margin-top: 1.5rem;">Ikon Panduan</h3>
+<p>Sepanjang playbook ini, anda akan menemui beberapa elemen berulang:</p>
+<table>
+<tr><th style="width:80px;">Ikon</th><th>Maksud</th></tr>
+<tr><td>📖</td><td>Naratif Puan Aisyah</td></tr>
+<tr><td>🔍</td><td>Analogi atau penerangan mendalam</td></tr>
+<tr><td>📊</td><td>Bukti daripada kajian</td></tr>
+<tr><td>⚡</td><td>Apa yang berlaku? (Callout)</td></tr>
+<tr><td>✅</td><td>Apa tindakan anda? (Checklist)</td></tr>
+<tr><td>💻</td><td>Cadangan digital</td></tr>
+<tr><td>⏸️</td><td>Berhenti sejenak (Refleksi)</td></tr>
+</table>
+
+</section>
+<section id="bab-1">
+<!-- BAB 1-8 + TOOLKIT + PENUTUP + RUJUKAN -->
+
+<!-- ============================================================ -->
+<!-- BAB 1 — KISAH YANG MUNGKIN ANDA PERNAH ALAMI -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">01</div>
+<h1>Kisah Yang Mungkin<br>Anda Pernah Alami</h1>
+<span class="chapter-teaser">5 minit bacaan · Cerita Puan Aisyah bermula di sini</span>
+</div>
+
+<div class="opening-quote">
+<p>"The beginning of wisdom is the definition of terms."</p>
+<p class="attribution">— Socrates</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Malam yang Panjang</h3>
+<p>Malam itu Puan Aisyah duduk lama di mejanya.</p>
+<p>Di hadapannya, terdapat setumpuk kertas peperiksaan akhir teori. Satu demi satu disemaknya. Keputusannya seperti biasa — ada yang lulus, ada yang tidak. Namun, satu kertas membuatkannya berhenti.</p>
+<p>Nama di atas kertas itu ialah Ahmad Danial.</p>
+<p>Danial ialah pelajar yang paling menonjol di bengkel sepanjang semester. Tangan paling cekap. Paling cepat mengesan kerosakan. Paling cermat dalam prosedur keselamatan. Dalam penilaian berterusan — amali, tugasan berkumpulan, refleksi insaniah — markahnya antara yang tertinggi.</p>
+<p>Tetapi kertas peperiksaan teori di tangan Puan Aisyah hampir kosong.</p>
+<p>Bukan kerana Danial ponteng. Bukan kerana dia tidak hadir. Dia ada di setiap kelas. Dia dengar setiap penerangan. Dia nampak terlibat.</p>
+<p>Tetapi apabila soalan berbunyi <em>"Terangkan prinsip di sebalik prosedur ini"</em> — Danial menulis dua baris, kemudian berhenti.</p>
+<p>Puan Aisyah menutup kertas itu dan memandang siling.</p>
+<p><em>Adakah Danial malas?</em><br>
+<em>Adakah saya yang gagal mengajar?</em><br>
+<em>Adakah silibus perlu dirombak?</em><br>
+<em>Atau — kerana kohort ini masuk dengan kelayakan lebih rendah — keadaan ini memang sudah dijangka?</em></p>
+<p>Setiap jawapan itu terasa terlalu mudah untuk masalah yang begini rumit.</p>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iiAAX.png" alt="V04" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Split-Screen Paradoks PB–PA</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v04')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v04">
+<div class="visual-prompt">Editorial-style flat illustration split into two panels with a bold dividing line. LEFT PANEL (warm teal/amber tones, energetic): a young male TVET student confidently working in a technical workshop — hands active with tools, standing tall, surrounded by machinery. Above panel, small label: "Amali: Cemerlang ✓". RIGHT PANEL (cool slate/grey tones, subdued): the exact same student sitting frozen at an exam desk in an exam hall, hunched over an empty answer sheet, pen motionless, looking anxious. Above panel, small label: "Teori: Gagal ✗". Between the two panels, a large "≠" (not equal) symbol or "VS" text. Clean minimalist style, no detailed facial features, solid backgrounds. Aspect ratio 16:9</div>
+</div>
+</div>
+
+
+</div>
+
+<figure class="video-feature" aria-labelledby="video-bab1-caption">
+  <iframe
+    src="https://drive.google.com/file/d/1R05ZLLw6K9y9bjq2Rv57wQrCD67H9zjT/preview"
+    title="Video Bab 1 — Paradoks penguasaan amali dan teori"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+  <figcaption id="video-bab1-caption"><strong>Video Bab 1:</strong> Gambaran situasi pelajar yang menunjukkan penguasaan amali tetapi menghadapi kesukaran dalam peperiksaan teori.</figcaption>
+</figure>
+
+<h3>Anda Mungkin Pernah di Situ</h3>
+<p>Jika anda pernah menyemak markah dan bertanya soalan yang sama — anda tidak bersendirian. Dalam pemerhatian merentasi institusi TVET, jurang antara pencapaian amali dan pencapaian teori ialah antara corak yang paling kerap dilaporkan oleh pensyarah.</p>
+<p>Ini bukan masalah satu kursus atau satu kohort. Ini ialah suatu corak — dan corak boleh difahami.</p>
+
+<h3>Apa yang Kita Tahu</h3>
+<p>Fenomena ini bukan unik kepada institusi TVET. Teori pembelajaran situasi menerangkan bahawa pengetahuan dan kemahiran terbentuk dalam konteks aktiviti, budaya dan komuniti tertentu; pemindahannya ke konteks lain tidak semestinya berlaku secara automatik (Lave &amp; Wenger, 1991). Oleh itu, jurang ini wajar disiasat sebagai petunjuk bahawa pengalaman pembelajaran dan pentaksiran mungkin perlu diselaraskan.</p>
+
+<div class="callout callout-happening">
+<div class="callout-title"><span class="callout-icon">⚡</span> Apa yang berlaku?</div>
+<p>Paradoks PB–PA berlaku apabila pelajar cemerlang dalam Penilaian Berterusan/PB (amali, tugasan dan refleksi) tetapi lemah dalam Penilaian Akhir/PA (peperiksaan teori). Corak ini tidak wajar terus dianggap sebagai kelemahan individu; faktor pelajar, pentaksiran, pengajaran dan persekitaran perlu diperiksa.</p>
+
+<div class="callout callout-action">
+<div class="callout-title"><span class="callout-icon">✅</span> Apa tindakan anda?</div>
+<ul>
+<li>Kenal pasti: adakah anda mempunyai pelajar yang menunjukkan corak ini?</li>
+<li>Jangan membuat kesimpulan dulu — baca Bab 2 untuk memahami punca.</li>
+<li>Tandakan tiga nama pelajar yang anda fikir berada dalam situasi ini.</li>
+</ul>
+</div>
+
+<div class="callout callout-digital">
+<div class="callout-title"><span class="callout-icon">💻</span> Cadangan Digital</div>
+<p>Buka hamparan markah Penilaian Berterusan (PB) dan Penilaian Akhir (PA) anda. Susun mengikut jurang terbesar (PB tinggi, PA rendah). Siapakah yang muncul? Alat seperti <strong>Google Sheets</strong> atau <strong>Excel</strong> boleh membantu anda menapis dan menyusun data ini dalam beberapa minit.</p>
+</div>
+
+<div class="callout callout-pause">
+<div class="callout-title"><span class="callout-icon">⏸️</span> Berhenti Sejenak</div>
+<p>Fikirkan seorang pelajar anda yang cemerlang di bengkel tetapi lemah dalam peperiksaan teori. Apakah andaian pertama yang muncul dalam fikiran anda tentang sebab keadaan ini berlaku? Tuliskannya. Kita akan kembali kepada andaian ini nanti.</p>
+</div>
+
+<div class="transition">→ Puan Aisyah tidak tahu jawapannya malam itu. Tetapi dia tahu satu perkara: dia perlu memahami masalah ini sebelum cuba menyelesaikannya. Bab seterusnya membawa beliau — dan anda — ke situ.</div>
+
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="bab-2">
+<!-- BAB 2 — MENGAPA PELAJAR BOLEH BUAT TETAPI TIDAK BOLEH JAWAB -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">02</div>
+<h1>Mengapa Pelajar Boleh Buat<br>Tetapi Tidak Boleh Jawab?</h1>
+<span class="chapter-teaser">Sains di sebalik jurang teori-praktikal</span>
+</div>
+
+<div class="opening-quote">
+<p>"If you can't explain it simply, you don't understand it well enough."</p>
+<p class="attribution">— Dipopularkan oleh Richard Feynman</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Puan Aisyah Mula Bertanya</h3>
+<p>Keesokkannya, Puan Aisyah tidak terus mencari penyelesaian. Dia melakukan sesuatu yang lebih sukar — dia duduk dengan soalan itu.</p>
+<p>Beliau membuka semula kertas Danial lalu membandingkan soalan yang gagal dijawab oleh Danial dengan kompetensi amali yang dikuasainya. Topiknya sama. Enjinnya sama. Sistemnya sama. Namun, dalam peperiksaan, soalan itu berbunyi: <em>"Terangkan prinsip operasi..."</em> — dan Danial berhenti.</p>
+<p>Kemudian Puan Aisyah buat sesuatu yang dia tidak pernah buat sebelum ini. Dia panggil Danial dan bertanya secara lisan: <em>"Danial, apa yang berlaku kalau tekanan minyak jatuh dalam sistem ini?"</em></p>
+<p>Danial menjawab. Dengan yakin. Dengan tepat.</p>
+<p>Puan Aisyah tersentak. Danial <em>tahu</em>. Dia cuma tidak boleh <em>menulisnya</em>.</p>
+</div>
+
+<div class="analogy">
+<h3>Analogi: Dua Laci</h3>
+<p>Bayangkan otak pelajar anda sebagai almari dengan banyak laci. Di satu laci, tersimpan kemahiran tangan — cara memasang, cara membaiki, cara menguji. Di laci lain, tersimpan pengetahuan teori — prinsip, formula, konsep.</p>
+<p>Bagi kebanyakan pelajar TVET, kedua-dua laci ini terisi. Masalahnya bukan laci kosong. Masalahnya ialah <strong>tiada jambatan antara kedua-dua laci itu.</strong></p>
+<p>Apabila pelajar berada di bengkel, tangan mereka membuka laci kemahiran secara automatik — persekitaran, alat, bau dan bunyi semuanya menjadi petunjuk. Namun, apabila mereka duduk di dewan peperiksaan dengan kertas putih dan soalan bertulis, petunjuk itu hilang. Laci kemahiran seolah-olah terkunci. Laci teori pula tidak pernah dihubungkan secara jelas dengan laci kemahiran. Akibatnya, pelajar terperangkap.</p>
+<p>Ini bukan malas. Ini bukan bodoh. Ini ialah kegagalan <em>pemindahan pengetahuan</em> — dan ia berlaku kerana jambatan itu tidak dibina secara sengaja (Perkins & Salomon, 1992).</p>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iiaVf.png" alt="V05" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Almari Dua Laci — Sebelum & Selepas Jambatan</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v05')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v05">
+<div class="visual-prompt">Clean flat illustration in two panels side by side with labels. PANEL A (left, muted colors, label "SEBELUM"): a minimal cabinet/filing system with two separate drawers — top drawer labeled "LACI TANGAN" with a hand/wrench icon inside (representing practical skills), bottom drawer labeled "LACI TEORI" with a book/formula icon inside (representing theory). A visible gap between them with a red "✗" or question mark. The two drawers are disconnected. PANEL B (right, bright colors, label "SELEPAS"): same cabinet but now a glowing teal bridge or pathway connects the two drawers. Labels same. A green "✓" checkmark. Bright teal and coral colors. Between the panels, an arrow pointing from A to B. Modern infographic style, white background. Aspect ratio 16:9</div>
+</div>
+</div>
+
+
+</div>
+
+<h3>Empat Lensa: Melihat Masalah dari Empat Sudut</h3>
+<p>Tidak ada satu jawapan tunggal kepada persoalan "mengapa pelajar boleh buat tetapi tidak boleh jawab?" Playbook ini menggunakan <strong>empat lensa</strong> untuk membantu anda mendiagnosis punca:</p>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iicP4.png" alt="V06" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<span class="prompt-toggle" onclick="togglePrompt('p-v06')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v06">
+<div class="visual-prompt">Clean flat infographic with 4 quadrants in a 2×2 grid, each quadrant clearly labeled. TOP-LEFT (teal background): large brain icon, bold label "LENSA A", subtitle "Pelajar" — keywords below: "Metakognisi · Motivasi · Beban Kognitif". TOP-RIGHT (coral background): large balance scale icon, bold label "LENSA B", subtitle "Pentaksiran" — keywords: "Keselarasan PB–PA · Aras Bloom · JSU". BOTTOM-LEFT (amber background): large bridge/chalkboard icon, bold label "LENSA C", subtitle "Pengajaran" — keywords: "Kaedah · Jambatan Teori-Amali · Mod ICAP". BOTTOM-RIGHT (slate background): large gear/building icon, bold label "LENSA D", subtitle "Sistem" — keywords: "Jadual · Bahasa · Sokongan". Thin white dividing lines between quadrants. Modern educational infographic, premium style. Aspect ratio 1:1</div>
+</div>
+</div>
+
+<div class="lensa-grid">
+<div class="lensa-card lensa-a">
+<h4>Lensa A — Pelajar</h4>
+<p style="font-size:0.88rem;">Bagaimana mereka belajar, mengingat dan yakin. Termasuk: ingatan yang tidak bertahan (tiada <em>retrieval practice</em>), strategi belajar lemah, halangan bahasa dan literasi, keyakinan diri rendah terhadap teori.</p>
+</div>
+<div class="lensa-card lensa-b">
+<h4>Lensa B — Pentaksiran</h4>
+<p style="font-size:0.88rem;">Adakah PB dan PA mengukur perkara yang sama? Isu keselarasan konstruktif — aras Bloom dalam PB tidak sepadan dengan PA.</p>
+</div>
+<div class="lensa-card lensa-c">
+<h4>Lensa C — Pengajaran</h4>
+<p style="font-size:0.88rem;">Adakah jambatan teori–amali dibina? Teori dan amali bersilo, keterlibatan disangka pembelajaran (kerangka ICAP), hafal prosedur tanpa prinsip.</p>
+</div>
+<div class="lensa-card lensa-d">
+<h4>Lensa D — Sistem & Persekitaran</h4>
+<p style="font-size:0.88rem;">Faktor di luar kawalan segera: jujukan kurikulum, beban tugasan, slot masa, budaya "belajar untuk lulus", kekurangan sokongan literasi.</p>
+</div>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0ii0Kl.png" alt="V07" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Perbandingan PB dengan PA — Aras Bloom yang Tidak Sepadan</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v07')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v07">
+<div class="visual-prompt">Clean modern infographic comparing two styled bar charts side by side. LEFT side labeled "PB (Penilaian Berterusan)": 2 short bars in light teal, labeled "C1 Mengingat" and "C2 Memahami" — representing low-level Bloom taxonomy. RIGHT side labeled "PA (Penilaian Akhir)": 3 tall bars in coral, labeled "C3 Mengaplikasi", "C4 Menganalisis", and "C5 Menilai" — representing high-level Bloom. Between the two chart groups, a large bold "≠" (not equal) symbol in red/coral, highlighting the mismatch. Title at top: "Adakah PB dan PA Mengukur Perkara yang Sama?". White background, minimal style. Aspect ratio 4:3</div>
+</div>
+</div>
+
+<div class="callout callout-evidence">
+<div class="callout-title"><span class="callout-icon">📊</span> Bukti daripada Kajian</div>
+<p>Sintesis Hattie (2009), yang merangkumi lebih 800 meta-analisis, melaporkan saiz kesan purata 0.73 bagi maklum balas. Angka ini perlu ditafsir mengikut bentuk dan konteks maklum balas; penilaian formatif membantu pensyarah memperoleh bukti pembelajaran yang diperlukan untuk memberikan maklum balas yang bersasar.</p>
+</div>
+
+<div class="callout callout-action">
+<div class="callout-title"><span class="callout-icon">✅</span> Apa tindakan anda?</div>
+<ul><li>Baca semula empat lensa. Yang mana terasa paling relevan dengan kelas anda?</li><li>Pilih satu atau dua lensa yang dominan.</li></ul>
+</div>
+
+<div class="callout callout-pause">
+<div class="callout-title"><span class="callout-icon">⏸️</span> Berhenti Sejenak</div>
+<p>Kembali kepada andaian yang anda tulis di akhir Bab 1. Setelah membaca empat lensa, adakah andaian itu masih sama? Atau adakah anda mula melihat kemungkinan lain?</p>
+</div>
+
+<div class="transition">→ Puan Aisyah kini mempunyai empat lensa. Tetapi lensa sahaja tidak mencukupi — dia perlu tahu cara menggunakannya. Bab seterusnya mengajar beliau menjadi detektif pembelajaran.</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="bab-3">
+<!-- BAB 3 — MENJADI DETEKTIF PEMBELAJARAN -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">03</div>
+<h1>Menjadi Detektif<br>Pembelajaran</h1>
+<span class="chapter-teaser">Framework 3 lensa untuk diagnosis</span>
+</div>
+
+<div class="opening-quote">
+<p>"The important thing is not to stop questioning."</p>
+<p class="attribution">— Albert Einstein</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Puan Aisyah Bertukar Peranan</h3>
+<p>Selama ini, Puan Aisyah melihat dirinya sebagai pengajar. Tetapi selepas memahami empat lensa, dia menyedari sesuatu: sebelum dia boleh <em>mengajar</em> dengan lebih baik, dia perlu <em>menyiasat</em> dengan lebih teliti.</p>
+<p>Dia mula bertukar peranan — daripada pensyarah kepada detektif. Bukan detektif yang mencari siapa yang salah. Tetapi detektif yang mencari <em>apa yang sebenarnya berlaku</em> di dalam kelas beliau.</p>
+<p><em>"Adakah soalan peperiksaan yang gagal dijawab oleh Danial sama topiknya dengan kompetensi yang dikuasainya di bengkel?"</em> Ya. Topiknya sama.</p>
+<p><em>"Adakah saya pernah menutup sesi amali dengan soalan 'kenapa'?"</em> Jarang. Kebanyakan sesi berakhir dengan "siap, kemas."</p>
+<p><em>"Adakah pelajar saya pernah berlatih menjawab soalan dalam keadaan yang sama seperti peperiksaan?"</em> Tidak.</p>
+<p>Puan Aisyah mula nampak corak.</p>
+</div>
+
+<div class="analogy">
+<h3>Analogi: Doktor dan Diagnosis</h3>
+<p>Bayangkan anda pergi jumpa doktor dan berkata: "Doktor, saya sakit kepala." Doktor yang baik tidak terus memberi panadol. Dia bertanya: <em>Sejak bila? Di bahagian mana? Pagi atau petang?</em> Dia menyiasat sebelum merawat.</p>
+<p>Pensyarah yang terus mencuba intervensi tanpa menyiasat punca ialah seperti doktor yang memberi panadol untuk setiap sakit kepala. Kadangkala ia menjadi. Tetapi selalunya, masalah itu kembali.</p>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iiESS.png" alt="V08" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Doktor dan Pensyarah — Kedua-duanya Mendiagnosis</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v08')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v08">
+<div class="visual-prompt">Clean flat illustration split into two panels with "=" equals sign between them. LEFT PANEL (warm lighting, label "DOKTOR"): a doctor in white coat using a stethoscope to examine a patient — attentive listening posture, careful diagnostic stance, NOT prescribing yet. Subtle text below: "Diagnosis dahulu, rawatan kemudian". RIGHT PANEL (teal tones, label "PENSYARAH"): a female teacher wearing hijab holding a magnifying glass with 4 colored lens segments (teal, coral, amber, slate — representing the 4 diagnostic lenses), examining student data/papers on a desk. Subtle text below: "Fahami dahulu, intervensi kemudian". Both figures in the same diagnostic posture — examining, not acting. Minimalist style, no detailed faces, soft teal and coral palette. Aspect ratio 16:9</div>
+</div>
+</div>
+
+
+</div>
+
+<h3>Lima Soalan Detektif</h3>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iijob.png" alt="V09" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<span class="prompt-toggle" onclick="togglePrompt('p-v09')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v09">
+<div class="visual-prompt">Clean modern printable card design (A5 portrait) with title at top: "5 SOALAN DETEKTIF" in bold teal, with a magnifying glass icon. Below title, 5 numbered rows, each with a checkbox, large bold number, and question text: Row 1 (teal): "Adakah pelajar tahu APA yang mereka tidak tahu?" — small tag "Lensa A". Row 2 (coral): "Adakah PB dan PA mengukur perkara yang sama?" — small tag "Lensa B". Row 3 (amber): "Adakah pengajaran menjambatani amali dengan teori?" — small tag "Lensa C". Row 4 (slate): "Adakah faktor sistem menyumbang kepada masalah?" — small tag "Lensa D". Row 5 (green): "Di mana bukti untuk semua jawapan di atas?" — small tag "Semua Lensa". Card has rounded corners and subtle border. Footer: "Playbook Pensyarah Institusi TVET · Siri 1". White background. Aspect ratio 1:1.414</div>
+</div>
+</div>
+
+<div class="detective-box" style="background: var(--slate-light); border-radius:10px; padding:1.2rem 1.5rem; margin:1rem 0;">
+<p><strong>Soalan 1:</strong> Topik yang pelajar gagal dalam PA — adakah ia topik yang sama yang dikuasai dalam PB?<br><span style="color:var(--teal);font-size:0.85rem;">→ Jika ya: masalahnya mungkin <em>pemindahan</em>. (Lensa B/C)</span></p>
+<p><strong>Soalan 2:</strong> Bolehkah pelajar menjawab secara lisan apa yang mereka gagal tulis?<br><span style="color:var(--teal);font-size:0.85rem;">→ Jika ya: masalahnya mungkin <em>ekspresi bertulis</em>. (Lensa A)</span></p>
+<p><strong>Soalan 3:</strong> Adakah pelajar pernah berlatih menjawab dalam format yang sama seperti PA?<br><span style="color:var(--teal);font-size:0.85rem;">→ Jika tidak: masalahnya mungkin <em>keselarasan pentaksiran</em>. (Lensa B)</span></p>
+<p><strong>Soalan 4:</strong> Adakah saya menutup sesi amali dengan soalan "kenapa"?<br><span style="color:var(--teal);font-size:0.85rem;">→ Jika tidak: jambatan teori–amali mungkin tidak dibina. (Lensa C)</span></p>
+<p style="margin-bottom:0;"><strong>Soalan 5:</strong> Adakah corak ini merentasi semua kelas/kohort — atau hanya tertentu?<br><span style="color:var(--teal);font-size:0.85rem;">→ Jika berbeza: ada faktor konteks yang perlu diselidik. (Lensa D)</span></p>
+</div>
+
+<h3 style="margin-top:1.5rem;">Simulasi Diagnosis: Tiga Kes</h3>
+
+<div class="case-study">
+<h4>Kes 1: Amir — Boleh Baiki, Tidak Boleh Terang</h4>
+<p>Amir ialah mekanik terbaik di kelas. Namun, dalam peperiksaan, bagi soalan <em>"Terangkan prinsip operasi sistem penyejukan"</em>, Amir menulis satu ayat lalu berhenti. Sesi amali jarang ditutup dengan perbualan tentang "mengapa". Teori pula diajar dalam slot berasingan.</p>
+<div class="case-diagnosis"><strong>Diagnosis:</strong> Dominan <strong>Lensa C</strong> (teori–amali bersilo), disokong <strong>Lensa B</strong> (PA menuntut aras "mengapa" yang tidak pernah dilatih).</div>
+</div>
+
+<div class="case-study">
+<h4>Kes 2: Kelas Meriah, Kertas Senyap</h4>
+<p>Kelas Encik Farid sentiasa meriah. Markah Penilaian Berterusan (PB) tinggi. Tetapi Penilaian Akhir (PA)? Hampir separuh gagal. Semua PB berbentuk kumpulan — tiada bukti individu. Tiada latihan mengingat berjarak.</p>
+<div class="case-diagnosis"><strong>Diagnosis:</strong> Dominan <strong>Lensa C</strong> (tiada bukti individu; keterlibatan ≠ pembelajaran), disokong <strong>Lensa A</strong> (tiada <em>retrieval practice</em>).</div>
+</div>
+
+<div class="case-study">
+<h4>Kes 3: Sara — Tahu Tetapi Tidak Dapat Membaca Soalan</h4>
+<p>Sara boleh menerangkan konsep secara lisan dengan yakin. Namun, dalam peperiksaan bertulis, dia gagal — terutamanya bagi soalan berayat panjang. Keadaan ini mungkin bukan semata-mata masalah pengetahuan; kerumitan bahasa soalan juga boleh menambah beban kognitif yang tidak berkaitan dengan konstruk yang dinilai (Sweller, 1988).</p>
+<div class="case-diagnosis"><strong>Diagnosis:</strong> Dominan <strong>Lensa A</strong> (halangan literasi), disokong <strong>Lensa B</strong> (bahasa soalan PA menjadi halangan akses).</div>
+</div>
+
+<div class="callout callout-pause">
+<div class="callout-title"><span class="callout-icon">⏸️</span> Berhenti Sejenak</div>
+<p>Antara tiga kes di atas — Amir, kelas Encik Farid, atau Sara — yang mana paling menyerupai situasi pelajar atau kelas anda?</p>
+</div>
+
+<div class="transition">→ Puan Aisyah kini tahu cara bertanya soalan yang betul. Tetapi soalan memerlukan bukti untuk dijawab. Bab seterusnya membawa kita ke dalam kelas — tempat bukti dikumpul.</div>
+
+
+<!-- ============================================================ -->
+</section>
+<section id="bab-4">
+<!-- BAB 4 — BUKTI BERMULA DI DALAM KELAS -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">04</div>
+<h1>Bukti Bermula<br>di Dalam Kelas</h1>
+<p class="chapter-subtitle">Penilaian Formatif · Refleksi Pelajar · Bukti Pembelajaran</p>
+
+</div>
+
+<div class="opening-quote">
+<p>"Assessment is not about you as the teacher; it is about your students."</p>
+<p class="attribution">— Carol Ann Tomlinson</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Puan Aisyah Masuk Kelas dengan Mata Baharu</h3>
+<p>Sebelum ini, Puan Aisyah masuk kelas untuk <em>mengajar</em>. Hari ini, dia masuk kelas untuk <em>menguji dan mendengar</em>.</p>
+<p>Lima minit pertama, dia mulakan dengan tiga soalan pendek tanpa nota — retrieval starter. Hasilnya mengejutkan: separuh kelas tidak dapat jawab soalan asas dari minggu lepas.</p>
+<p>Kemudian, lima minit sebelum kelas tamat, dia edarkan sehelai kertas: <em>"Tulis satu perkara yang anda faham hari ini, dan satu perkara yang masih mengelirukan. Tiada markah."</em></p>
+<p>Malam itu, Puan Aisyah membaca 30 kertas kecil itu. Kuiz awal tadi tunjukkan <em>apa</em> yang pelajar tidak tahu. Refleksi akhir tunjukkan <em>kenapa</em> mereka keliru. Buat kali pertama, dia nampak kelasnya — bukan melalui markah, tetapi melalui gabungan data dan suara pelajar sendiri.</p>
+</div>
+
+<h3>Penilaian Formatif: Jambatan Kepada Bukti</h3>
+<p>Penilaian formatif ialah proses menggunakan bukti tentang pembelajaran untuk menyesuaikan tindakan pengajaran ketika pembelajaran masih berlangsung. Sorotan Black dan Wiliam (1998) menunjukkan bahawa amalan ini boleh meningkatkan pencapaian, termasuk bagi pelajar berpencapaian rendah, apabila bukti benar-benar digunakan untuk mengubah pengajaran dan pembelajaran.</p>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin:1rem 0;">
+<div style="background:var(--coral-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:#C2410C;font-size:0.85rem;">Retrieval Starter</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">5 minit awal kelas. 3–5 soalan topik lepas tanpa nota.</p></div>
+<div style="background:var(--coral-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:#C2410C;font-size:0.85rem;">Kuiz Tanpa Gred</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">Soalan pendek, maklum balas segera.</p></div>
+<div style="background:var(--coral-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:#C2410C;font-size:0.85rem;">Soalan "Kenapa"</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">Selepas amali: "Kenapa langkah ini perlu?"</p></div>
+<div style="background:var(--coral-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:#C2410C;font-size:0.85rem;">Mini-test Aras PA</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">2–3 soalan format PA sekali seminggu.</p></div>
+</div>
+
+<h3>Refleksi Pelajar</h3>
+<p><strong>Bila:</strong> Semasa atau pada akhir sesi pembelajaran, selepas penilaian formatif dilaksanakan. <strong>Tujuan:</strong> Membantu <em>pelajar</em> belajar daripada maklum balas.</p>
+<p>Refleksi pelajar ialah alat metakognisi — proses di mana pelajar berfikir tentang pemikiran mereka sendiri. Apabila penilaian formatif telah mendedahkan jurang, refleksi membantu pelajar mendalami kesedaran tentang kekuatan dan kelemahan mereka. Pembelajaran terkawal kendiri ialah antara prediktor terkuat pencapaian akademik (Zimmerman, 2002; Nicol & Macfarlane-Dick, 2006).</p>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin:1rem 0;">
+<div style="background:var(--teal-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:var(--teal-dark);font-size:0.85rem;">1. Exit Ticket</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">Satu soalan refleksi sebelum keluar kelas.</p></div>
+<div style="background:var(--teal-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:var(--teal-dark);font-size:0.85rem;">2. Muddiest Point</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">Satu perkara paling mengelirukan.</p></div>
+<div style="background:var(--teal-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:var(--teal-dark);font-size:0.85rem;">3. Satu Ayat</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">Rumuskan sesi pembelajaran dalam satu ayat tanpa nota.</p></div>
+<div style="background:var(--teal-light);border-radius:8px;padding:0.8rem 1rem;"><strong style="color:var(--teal-dark);font-size:0.85rem;">4. Think-Pair-Share</strong><p style="font-size:0.82rem;margin:0.3rem 0 0;">Tulis → bincang → tulis semula.</p></div>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iiwVj.png" alt="V10" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Kad Exit Ticket</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v10')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v10">
+<div class="visual-prompt">Clean minimal printable card design (A6 portrait size, 4 cards per A4 page). Header strip at top in dark teal with white text: "EXIT TICKET" and a blank line for "Tarikh: ___". Card split into two horizontal sections. TOP SECTION (light teal #CCFBF1 background): lightbulb icon in corner, bold label "SAYA FAHAM:", followed by large blank lined writing space for students to write. BOTTOM SECTION (light coral #FFF7ED background): question mark icon in corner, bold label "SAYA MASIH KELIRU:", followed by large blank lined writing space. Rounded corners, subtle shadow. Modern educational design. Aspect ratio 1:1.414</div>
+</div>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C1J9hW7.png" alt="V11" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Penilaian Formatif → Refleksi Pelajar → Bukti Pembelajaran</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v11')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v11">
+<div class="visual-prompt">Clean flat horizontal flowchart with 3 nodes connected by bold arrows from left to right, each node progressively larger. LEFT NODE (small, coral circle): quiz/checklist icon inside, label below "Penilaian Formatif" with subtitle "Pensyarah kumpul bukti pembelajaran". MIDDLE NODE (medium, teal circle): mirror/journal icon inside, label below "Refleksi Pelajar" with subtitle "Pelajar sedar apa yang tidak difahami". RIGHT NODE (large, amber circle): data chart/clipboard icon inside, label below "Evidence of Learning" with subtitle "Data untuk keputusan pengajaran". Coral-to-teal gradient progression. White background, modern infographic style. Aspect ratio 3:1</div>
+</div>
+</div>
+
+<table>
+<tr><th>Sumber Bukti</th><th>Apa yang Ditunjukkan</th><th>Lensa</th></tr>
+<tr><td>Exit Ticket</td><td>Apa yang pelajar rasa mereka faham/tidak faham</td><td>A, C</td></tr>
+<tr><td>Retrieval Starter</td><td>Apa yang bertahan dalam ingatan jangka panjang</td><td>A</td></tr>
+<tr><td>Kuiz tanpa gred</td><td>Tahap kefahaman semasa pada topik spesifik</td><td>A, B</td></tr>
+<tr><td>Soalan "kenapa"</td><td>Keupayaan menghubungkan prosedur dengan prinsip</td><td>C</td></tr>
+<tr><td>Mini-test aras PA</td><td>Kesediaan menghadapi format PA</td><td>B</td></tr>
+</table>
+
+<div class="callout callout-digital">
+<div class="callout-title"><span class="callout-icon">💻</span> Cadangan Digital</div>
+<p><strong>Google Forms</strong> / <strong>Moodle Quiz</strong> untuk Exit Ticket digital. <strong>H5P</strong> untuk kuiz interaktif. <strong>Padlet</strong> untuk Muddiest Point kolektif. <strong>Wayground</strong> untuk refleksi berstruktur.</p>
+</div>
+
+<div class="transition">→ Puan Aisyah kini mempunyai bukti — daripada kuiz tanpa gred dan kertas refleksi. Gabungan penilaian formatif dan refleksi pelajar memberi gambaran lengkap. Bab 5 menunjukkan apa yang berlaku apabila kelas tamat dan pembelajaran pensyarah bermula.</div>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="bab-5">
+<!-- BAB 5 — REFLEKSI PENSYARAH -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">05</div>
+<h1>Apabila Kelas Tamat,<br>Pembelajaran Pensyarah Bermula</h1>
+<p class="chapter-subtitle">Refleksi Pensyarah</p>
+
+</div>
+
+<div class="opening-quote">
+<p>"We do not learn from experience. We learn from reflecting on experience."</p>
+<p class="attribution">— John Dewey</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Puan Aisyah Duduk Semula</h3>
+<p>Pelajar sudah keluar. Kelas sudah senyap. Puan Aisyah tidak terus pulang.</p>
+<p>Dia duduk di meja, keluarkan kertas Exit Ticket tadi, dan mula membaca. Tiga belas pelajar faham konsep tekanan. Lapan masih keliru. Empat menunjukkan salah faham asas — mereka fikir tekanan dan suhu ialah perkara yang sama.</p>
+<p><em>Empat pelajar mempunyai salah faham asas. Dan saya tidak tahu sehingga mereka menulis.</em></p>
+<p>Beliau membuka buku catatan: <em>"Kelas hari ini: 13 orang faham, 8 orang ragu-ragu, 4 orang mempunyai salah faham asas tentang tekanan berbanding suhu. Minggu depan: perlu ulang konsep tekanan dengan analogi yang berbeza."</em></p>
+</div>
+
+<h3>Refleksi Pensyarah ≠ Refleksi Pelajar</h3>
+<table>
+<tr><th></th><th>Refleksi Pelajar</th><th>Refleksi Pensyarah</th></tr>
+<tr><td><strong>Bila</strong></td><td>Semasa / akhir sesi pembelajaran</td><td>Selepas sesi pembelajaran</td></tr>
+<tr><td><strong>Siapa</strong></td><td>Pelajar</td><td>Pensyarah</td></tr>
+<tr><td><strong>Tujuan</strong></td><td>Membantu pelajar belajar</td><td>Membuat keputusan pengajaran</td></tr>
+<tr><td><strong>Berdasarkan</strong></td><td>Pengalaman pelajar</td><td>Bukti yang dikumpulkan</td></tr>
+<tr><td><strong>Hasilnya</strong></td><td>Metakognisi pelajar</td><td>Penambahbaikan sesi pembelajaran seterusnya</td></tr>
+</table>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C1J9js9.png" alt="V03b" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Framework Utama — Refleksi Pensyarah Disorot</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v03b')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v03b">
+<div class="visual-prompt">Clean flat circular diagram with 6 nodes in a cycle, connected by curved arrows clockwise. Node 1 (coral, muted): "Penilaian Formatif". Node 2 (teal, muted): "Refleksi Pelajar". Node 3 (amber, muted): "Evidence of Learning". Node 4 (HIGHLIGHTED — glowing, larger, bold coral/orange accent border): "Refleksi Pensyarah" — this node is visually dominant, brighter, with a subtle glow effect. Node 5 (green, muted): "Teaching Improvement". Node 6 (light teal, muted): "Next Lesson". Center has a subtle mirror/reflection icon. The highlighted node should clearly stand out as the focal point. White background, modern infographic style. Aspect ratio 1:1</div>
+</div>
+</div>
+
+<h3>Log Refleksi Pensyarah</h3>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iivUB.png" alt="V12" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Log Refleksi Pensyarah — Template Siap Guna</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v12')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v12">
+<div class="visual-prompt">Clean modern A4 portrait form template. Title at top in bold teal: "LOG REFLEKSI PENSYARAH" with a mirror icon. Header row below title with fields: "Tarikh: ___" and "Kursus/Kelas: ___". Body has 4 rows, each with a small icon on the left and large blank writing area on the right. Row 1 (light teal bg, clipboard icon): "Apa evidence yang saya kumpul hari ini?". Row 2 (white bg, magnifying glass icon): "Apa yang evidence itu tunjukkan?". Row 3 (light teal bg, pencil icon): "Apa yang perlu saya ubah untuk kelas seterusnya?". Row 4 (white bg, lens icon): "Lensa mana yang paling relevan?" with 4 checkboxes: "☐ A-Pelajar ☐ B-Pentaksiran ☐ C-Pengajaran ☐ D-Sistem". Footer: "Playbook Pensyarah Institusi TVET". Minimal lines, rounded corners. Aspect ratio 1:1.414</div>
+</div>
+</div>
+
+<h3>Menulis Ayat CQI Berasaskan Bukti</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;">
+<div class="box-red" style="background:#FEF2F2;border-radius:8px;padding:1rem;border-left:4px solid #EF4444;">
+<p style="font-size:0.8rem;font-weight:700;color:#991B1B;margin-bottom:0.4rem;">❌ ANDAIAN</p>
+<p style="font-size:0.85rem;font-style:italic;margin:0;">"Pelajar tidak menunjukkan minat terhadap teori."</p>
+</div>
+<div class="box-green" style="background:#F0FDF4;border-radius:8px;padding:1rem;border-left:4px solid #10B981;">
+<p style="font-size:0.8rem;font-weight:700;color:#166534;margin-bottom:0.4rem;">✓ BUKTI</p>
+<p style="font-size:0.85rem;font-style:italic;margin:0;">"Berdasarkan kuiz Minggu 6, 60% pelajar tidak dapat menjelaskan prinsip di sebalik prosedur amali. Tindakan: sesi 'kenapa' bermula Minggu 8."</p>
+</div>
+</div>
+
+<div class="callout callout-evidence callout-cqi" style="background:var(--amber-light);border-color:#FCD34D;border-left-color:var(--amber);">
+<div class="callout-title" style="color:#92400E;"><span class="callout-icon">💡</span> Rumus CQI</div>
+<p style="font-weight:600;">"Berdasarkan [bukti], [bilangan/peratusan] pelajar menunjukkan [masalah]. Punca yang berkemungkinan: [lensa]. Tindakan: [intervensi] bermula [bila]."</p>
+</div>
+
+<div class="callout callout-digital">
+<div class="callout-title"><span class="callout-icon">💻</span> Cadangan Digital</div>
+<p><strong>Google Docs</strong> / <strong>Notion</strong> untuk log refleksi digital. <strong>Power BI</strong> / <strong>Google Sheets</strong> untuk dashboard trend data formatif. <strong>ChatGPT</strong> / <strong>Gemini</strong>: <em>"Berdasarkan log refleksi saya 4 minggu lepas, apakah corak yang anda nampak?"</em></p>
+</div>
+
+<div class="transition">→ Puan Aisyah kini mempunyai bukti DAN refleksi. Persoalan seterusnya: apa yang perlu dia buat? Bab 6 membawa beliau kepada keputusan paling penting — memilih intervensi yang tepat.</div>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="bab-6">
+<!-- BAB 6 — MEMILIH INTERVENSI YANG TEPAT -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">06</div>
+<h1>Memilih Intervensi<br>Yang Tepat</h1>
+<span class="chapter-teaser">Gejala → Lensa → Tindakan yang betul</span>
+</div>
+
+<div class="opening-quote">
+<p>"There is nothing so useless as doing efficiently that which should not be done at all."</p>
+<p class="attribution">— Peter Drucker</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Puan Aisyah di Persimpangan</h3>
+<p>Selepas tiga minggu mengumpul bukti, Puan Aisyah nampak corak jelas: kebanyakan pelajarnya boleh <em>melakukan</em> prosedur tetapi tidak boleh <em>menjelaskan</em> prinsip. Lensa dominan: C.</p>
+<p>Instinknya berkata: <em>"Rombak silibus."</em> Tetapi logiknya berkata: <em>"Tunggu. Saya belum cuba benda yang paling mudah."</em></p>
+<p>Puan Aisyah memilih logik.</p>
+</div>
+
+<div class="analogy">
+<h3>Analogi: Fisioterapi, Bukan Pembedahan</h3>
+<p>Doktor tidak terus cadangkan pembedahan untuk sakit lutut. Dia mula dengan fisioterapi. Pembedahan hanya apabila semua yang lain gagal. Intervensi pengajaran berfungsi sama — mulakan dengan yang paling ringan.</p>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iiUR1.png" alt="V13" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Piramid Tiga Peringkat Intervensi</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v13')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v13">
+<div class="visual-prompt">Clean flat infographic pyramid with 3 layers, each clearly labeled. BOTTOM LAYER (widest, teal #0D9488): classroom icon on left, bold text "PERINGKAT 1 — Dalam Kelas", subtitle "Boleh mula minggu ini · Kos rendah · 5 strategi". MIDDLE LAYER (medium, amber #F59E0B): team/people icon on left, bold text "PERINGKAT 2 — Penyelarasan Kursus", subtitle "Dalam semester ini · Penyelarasan JSU &amp; rubrik". TOP LAYER (smallest, coral #F97316): blueprint icon on left, bold text "PERINGKAT 3 — Reka Bentuk Semula", subtitle "Antara semester · Kos tinggi". A small upward arrow on the right side with text "Naik hanya jika perlu ↑". White background, modern minimal educational style. Aspect ratio 4:3</div>
+</div>
+</div>
+
+<div class="tier tier-1">
+<h4>Peringkat 1 — Dalam Kelas (Boleh Mula Minggu Ini)</h4>
+<div class="intervention"><h5>1. Aktiviti Permulaan Ingat Kembali</h5><p><span class="label-tag tag-what">APA</span> Pada 5 minit awal kelas, berikan 3–5 soalan tentang topik terdahulu tanpa nota.</p><p><span class="label-tag tag-why">MENGAPA</span> Latihan mengingat kembali boleh mengukuhkan pengekalan jangka panjang. Dalam satu keadaan eksperimen, kumpulan yang diuji berulang kali mengingat kira-kira 61% bahan selepas seminggu, berbanding kira-kira 40% bagi kumpulan yang belajar berulang kali; kesannya berbeza mengikut masa ujian dan reka bentuk aktiviti (Roediger &amp; Karpicke, 2006).</p><p><span class="label-tag tag-how">CARA</span> Sediakan bank soalan pendek, campurkan topik lama dan jangan berikan markah.</p></div>
+<div class="intervention"><h5>2. Soalan "Mengapa" Selepas Amali</h5><p><span class="label-tag tag-what">APA</span> Ajukan rentetan soalan sebab selepas demonstrasi atau tugasan amali.</p><p><span class="label-tag tag-why">MENGAPA</span> Pengetahuan prosedural dan konseptual boleh saling menyokong; hubungan ini perlu dibina secara sengaja (Rittle-Johnson et al., 2015).</p><p><span class="label-tag tag-how">CARA</span> Minta pelajar menulis secara individu selama 2 minit sebelum berbincang.</p></div>
+<div class="intervention"><h5>3. Latihan Teori Tanpa Gred</h5><p><span class="label-tag tag-what">APA</span> Kuiz pendek tidak dikira markah, maklum balas segera.</p><p><span class="label-tag tag-why">MENGAPA</span> Membina keyakinan tanpa ancaman kegagalan (Bandura, 1997).</p></div>
+<div class="intervention"><h5>4. Penerangan Kendiri</h5><p><span class="label-tag tag-what">APA</span> Pelajar menerangkan konsep secara individu dengan ayat sendiri.</p><p><span class="label-tag tag-why">MENGAPA</span> Aktiviti ini menggalakkan penglibatan kognitif secara konstruktif, iaitu pelajar menghasilkan idea yang melangkaui maklumat yang diberikan (Chi &amp; Wylie, 2014).</p></div>
+<div class="intervention"><h5>5. Terjemah Soalan</h5><p><span class="label-tag tag-what">APA</span> Tulis semula soalan berayat panjang dalam bahasa mudah sebelum jawab.</p><p><span class="label-tag tag-why">MENGAPA</span> Kurangkan beban kognitif bukan-konstruk (Sweller, 1988).</p></div>
+</div>
+
+<div class="tier tier-2">
+<h4>Peringkat 2 — Penyelarasan Kursus (Dalam Semester Ini)</h4>
+<div class="intervention"><h5>1. Selaraskan Penilaian Berterusan (PB) dengan Penilaian Akhir (PA)</h5><p>Bina JSU, petakan aras Bloom (Anderson & Krathwohl, 2001).</p></div>
+<div class="intervention"><h5>2. Sepadukan Teori dengan Amali</h5><p>Tutup setiap amali dengan refleksi konsep (Lave & Wenger, 1991).</p></div>
+<div class="intervention"><h5>3. Sokongan Berperingkat dan Glosari</h5><p>Pecahkan tugasan besar kepada bahagian yang lebih terurus dan sediakan glosari yang seragam (Sweller et al., 2019).</p></div>
+<div class="intervention"><h5>4. Kuiz Kumulatif Berkala</h5><p>Masukkan semula topik lama (Dunlosky et al., 2013).</p></div>
+<div class="intervention"><h5>5. Moderasi Antara Pensyarah</h5><p>Kongsi JSU, rubrik, moderasi pemarkahan (Biggs, 1996).</p></div>
+</div>
+
+<div class="tier tier-3">
+<h4>Peringkat 3 — Reka Bentuk Semula (Antara Semester)</h4>
+<p>Jujukan kurikulum, pemetaan CLO–PLO, strategi pentaksiran program. Naik ke sini <strong>hanya</strong> apabila Peringkat 1 dan 2 tidak mencukupi.</p>
+</div>
+
+
+</div>
+
+<h3>Peta Keputusan: Gejala → Lensa → Peringkat</h3>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iigOF.png" alt="V14" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Decision Tree: Gejala → Lensa → Intervensi</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v14')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v14">
+<div class="visual-prompt">Clean modern decision tree infographic flowing left to right across 3 columns. LEFT COLUMN "GEJALA" — 7 rounded rectangles in light grey, each with text: (1) "Topik sama gagal di PA walaupun dikuasai di PB" (2) "Boleh jawab lisan tetapi kosong bertulis" (3) "Boleh buat tetapi tidak boleh terang kenapa" (4) "Kuat berkumpulan, lemah individu" (5) "Prestasi jatuh menyeluruh menjelang final" (6) "Dua kelas/kohort beri hasil berbeza" (7) "Pelajar melabel diri bukan orang teori". MIDDLE COLUMN "LENSA" — 4 colored circles: teal "A-Pelajar", coral "B-Pentaksiran", amber "C-Pengajaran", slate "D-Sistem". RIGHT COLUMN "INTERVENSI" — boxes color-coded: teal "Peringkat 1", amber "Peringkat 2", coral "Peringkat 3". Colored connecting lines between matching nodes. White background. Aspect ratio 16:9</div>
+</div>
+
+<table>
+<tr><th>Gejala</th><th>Lensa</th><th>Peringkat</th></tr>
+<tr><td>Topik sama gagal di PA walaupun dikuasai di PB</td><td>B / C</td><td>1 → 2</td></tr>
+<tr><td>Boleh jawab lisan tetapi kosong bertulis</td><td>A</td><td>1</td></tr>
+<tr><td>Boleh buat tetapi tidak boleh terang "kenapa"</td><td>C</td><td>1</td></tr>
+<tr><td>Kuat berkumpulan, lemah individu</td><td>C</td><td>1 → 2</td></tr>
+<tr><td>Prestasi jatuh menyeluruh menjelang final</td><td>A / D</td><td>1</td></tr>
+<tr><td>Dua kelas/kohort beri hasil berbeza</td><td>D</td><td>2</td></tr>
+<tr><td>Pelajar melabel diri "bukan orang teori"</td><td>A</td><td>1</td></tr>
+</table>
+
+<div class="callout callout-action">
+<div class="callout-title"><span class="callout-icon">✅</span> Apa tindakan anda?</div>
+<ul><li>Kenal pasti lensa dominan (Bab 3).</li><li>Pilih SATU intervensi Peringkat 1.</li><li>Cuba 3 minggu. Kumpul bukti keberkesanan.</li><li>Naik ke Peringkat 2 hanya jika perlu.</li></ul>
+</div>
+
+<div class="transition">→ Puan Aisyah memilih retrieval starter dan soalan "kenapa". Tetapi dia mahu melakukannya dengan lebih cekap. Bab seterusnya menunjukkan bagaimana teknologi digital menjadi pemangkin.</div>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="bab-7">
+<!-- BAB 7 — PENDIGITALAN SEBAGAI PEMANGKIN -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">07</div>
+<h1>Pendigitalan Sebagai<br>Pemangkin Pembelajaran</h1>
+<span class="chapter-teaser">AI dan alat digital — pembantu, bukan hero</span>
+</div>
+
+<div class="opening-quote">
+<p>"Technology is just a tool. In terms of getting kids working together and motivating them, the teacher is the most important."</p>
+<p class="attribution">— Bill Gates</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Puan Aisyah dan Telefon di Dalam Poket</h3>
+<p>Retrieval starter berkesan — tetapi mengambil masa untuk tulis soalan, kumpul kertas, analisis. Satu petang, dia lihat pelajar scroll telefon sebelum kelas. Idea muncul.</p>
+<p><em>"Kalau mereka boleh scroll Instagram 30 minit, mereka boleh jawab 5 soalan dalam Google Forms 5 minit."</em></p>
+<p>Keesokkannya, 5 soalan di Google Forms, link di WhatsApp. Sebelum kelas bermula, dia sudah nampak data. Bukan teknologi yang mengubah kelasnya. Tetapi teknologi membuat perubahan itu <em>mampan</em>.</p>
+</div>
+
+<h3>Prinsip: Alat, Bukan Hero</h3>
+<p>Teknologi tidak menggantikan diagnosis, refleksi atau hubungan pensyarah–pelajar. Namun, teknologi boleh mempercepat pengumpulan bukti, menyegerakan maklum balas dan memperjelas analisis corak.</p>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C1JJa8G.png" alt="V15" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Decision Tree: Gejala → Lensa → Intervensi</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v15')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v15">
+<div class="visual-prompt">Clean flat circular diagram with 6 labeled nodes in a cycle, each node with 2–3 smaller satellite tool icons orbiting it. Node 1 "Penilaian Formatif" — satellites: H5P icon, Moodle icon. Node 2 "Refleksi Pelajar" — satellites: Google Forms icon, Padlet icon. Node 3 "Evidence of Learning" — satellites: Google Sheets icon, Power BI icon. Node 4 "Refleksi Pensyarah" — satellites: ChatGPT icon, Notion icon. Node 5 "Teaching Improvement" — satellites: Canva icon, Gemini icon. Node 6 "Next Lesson" — satellite: calendar icon. Main nodes in teal-coral palette with labels. Satellite icons intentionally smaller and in lighter grey tones — showing technology as helper, not hero. Title at top: "Alat, Bukan Hero". White background. Aspect ratio 1:1</div>
+</div>
+</div>
+
+<h3>Peta Alat Digital</h3>
+<table>
+<tr><th>Fungsi</th><th>Alat</th><th>Bagaimana</th></tr>
+<tr><td>Exit Ticket digital</td><td><strong>Google Forms</strong>, Moodle</td><td>Bina 2–3 soalan. Share link. Pelajar jawab guna telefon.</td></tr>
+<tr><td>Muddiest Point</td><td><strong>Padlet</strong>, Wayground</td><td>Board tanpa nama. Pelajar post kekeliruan.</td></tr>
+<tr><td>Retrieval starter</td><td><strong>H5P</strong>, Google Forms</td><td>Kuiz 5 soalan, <em>not graded</em>.</td></tr>
+<tr><td>Log refleksi</td><td><strong>Google Docs</strong>, Notion</td><td>Dokumen berterusan, isi 4 soalan selepas kelas.</td></tr>
+<tr><td>Dashboard data</td><td><strong>Google Sheets</strong>, Power BI</td><td>Import data kuiz, bina trend per topik.</td></tr>
+<tr><td>Analisis corak</td><td><strong>ChatGPT</strong>, NotebookLM</td><td>Muat naik data, tanya corak.</td></tr>
+<tr><td>Bank soalan</td><td><strong>Gemini</strong>, ChatGPT</td><td>"Bina 20 soalan retrieval aras Bloom..."</td></tr>
+<tr><td>Glosari visual</td><td><strong>Canva</strong></td><td>Kad istilah teknikal bergambar.</td></tr>
+</table>
+
+<h3>AI Sebagai Pembantu, Bukan Pengganti</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;">
+<div class="box-green" style="background:#F0FDF4;border-radius:8px;padding:1rem;">
+<p style="font-weight:700;color:#166534;font-size:0.85rem;">✓ Guna AI untuk:</p>
+<p style="font-size:0.82rem;margin:0;">Menjana bank soalan · Menganalisis corak data · Menulis draf bahan · Mendapatkan cadangan pendekatan · Merumuskan nota refleksi</p>
+</div>
+<div class="box-red" style="background:#FEF2F2;border-radius:8px;padding:1rem;">
+<p style="font-weight:700;color:#991B1B;font-size:0.85rem;">✗ Jangan guna AI untuk:</p>
+<p style="font-size:0.82rem;margin:0;">Membuat diagnosis tanpa bukti sendiri · Menggantikan interaksi pensyarah–pelajar · Menulis refleksi atau CQI bagi pihak anda</p>
+</div>
+</div>
+
+<div class="callout callout-pause">
+<div class="callout-title"><span class="callout-icon">⏸️</span> Berhenti Sejenak</div>
+<p>Apakah satu alat digital yang anda sudah selesa guna? Bagaimana anda boleh menggunakannya untuk salah satu intervensi Peringkat 1?</p>
+</div>
+
+<div class="transition">→ Puan Aisyah kini mempunyai diagnosis, bukti, intervensi DAN alat digital. Bab terakhir menyatukan semuanya dalam satu kitaran berterusan.</div>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="bab-8">
+<!-- BAB 8 — KITARAN PENAMBAHBAIKAN PENGAJARAN -->
+<!-- ============================================================ -->
+<div class="chapter-header">
+<div class="chapter-number">08</div>
+<h1>Kitaran<br>Penambahbaikan Pengajaran</h1>
+<span class="chapter-teaser">Semua terhubung — lihat gambaran penuh</span>
+</div>
+
+<div class="opening-quote">
+<p>"It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change."</p>
+<p class="attribution">— Sering dinisbahkan kepada Charles Darwin</p>
+
+<div class="narrative">
+<h3 style="margin-top:0.5rem;">Puan Aisyah Melihat ke Belakang</h3>
+<p>Lapan minggu telah berlalu. Banyak yang berubah — bukan kerana satu tindakan besar, tetapi kerana banyak tindakan kecil yang konsisten.</p>
+<p>Retrieval starter setiap pagi. Soalan "kenapa" setiap amali. Exit Ticket setiap minggu. Log refleksi — empat soalan, lima minit.</p>
+<p>Danial — yang dulu senyap di meja — mula menulis jawapan yang panjang. Bukan sempurna. Tetapi panjang.</p>
+<p>Apabila dia menulis CQI pada hujung semester: <em>"Berdasarkan kuiz Minggu 5–8, peratusan pelajar yang boleh menjelaskan prinsip meningkat daripada 35% kepada 68%."</em> Itu bukan andaian. Itu bukti.</p>
+</div>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C1J9Nfe.png" alt="V03c" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Framework Utama — Versi Lengkap dengan Label Bab</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v03c')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v03c">
+<div class="visual-prompt">Clean flat circular diagram with 6 colored nodes in a continuous cycle, each node larger and bolder than basic version. Arrows between nodes are thick and bold. Node 1 (coral): "Penilaian Formatif" with small label below "Bab 4". Node 2 (teal): "Refleksi Pelajar" with label "Bab 4". Node 3 (amber): "Evidence of Learning" with label "Bab 4". Node 4 (slate): "Refleksi Pensyarah" with label "Bab 5". Node 5 (green): "Teaching Improvement" with label "Bab 6 &amp; 7". Node 6 (light teal): "Next Lesson" with label "Bab 8". Center shows a playbook/book icon with text "Kitaran Lengkap". Full-color teal-coral-amber-slate palette. Premium educational infographic. White background. Aspect ratio 1:1</div>
+</div>
+</div>
+
+<h3>Kitaran dalam Tiga Skala Masa</h3>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iiDJI.png" alt="V16" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">Tiga Skala Masa Kitaran Penambahbaikan</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v16')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v16">
+<div class="visual-prompt">Clean flat infographic with 3 concentric circles, each clearly labeled. INNERMOST CIRCLE (small, bright teal #0D9488): clock icon inside, bold label "HARIAN" at the ring, subtitle "Refleksi → Formatif → Evidence → Laras". MIDDLE CIRCLE (medium, amber #F59E0B): calendar icon, bold label "MINGGUAN", subtitle "Semak trend → Kenal pasti topik → Laras minggu depan". OUTERMOST CIRCLE (large, coral #F97316): graph/trend icon, bold label "SEMESTER", subtitle "Diagnosis → Intervensi → Nilai → CQI". Each circle has a curved arrow showing cyclical motion. Center has a small teacher silhouette icon. White background, modern minimal educational design. Aspect ratio 1:1</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin:1rem 0;">
+<div style="background:var(--teal-light);border-radius:8px;padding:1rem;text-align:center;"><p style="font-weight:700;color:var(--teal-dark);font-size:0.85rem;margin-bottom:0.3rem;">HARIAN</p><p style="font-size:0.8rem;margin:0;">Refleksi → Formatif → Bukti → Laraskan kelas seterusnya</p></div>
+<div style="background:var(--amber-light);border-radius:8px;padding:1rem;text-align:center;"><p style="font-weight:700;color:#92400E;font-size:0.85rem;margin-bottom:0.3rem;">MINGGUAN</p><p style="font-size:0.8rem;margin:0;">Semak trend → Kenal pasti topik → Laraskan minggu depan</p></div>
+<div style="background:var(--coral-light);border-radius:8px;padding:1rem;text-align:center;"><p style="font-weight:700;color:#C2410C;font-size:0.85rem;margin-bottom:0.3rem;">SEMESTER</p><p style="font-size:0.8rem;margin:0;">Diagnosis → Intervensi → Nilai → CQI berasaskan bukti</p></div>
+</div>
+
+<h3>Lima Prinsip Pegangan</h3>
+
+<div class="visual-placeholder">
+<img src="https://iili.io/C0iibRt.png" alt="V17" style="width:100%;border-radius:8px;margin:0.5rem 0;">
+<p class="visual-caption">5 Prinsip Pegangan — Poster A3</p>
+<span class="prompt-toggle" onclick="togglePrompt('p-v17')">▶ Lihat AI Prompt</span>
+<div class="prompt-content" id="p-v17">
+<div class="visual-prompt">Clean modern A3 portrait poster with title at top in large bold text: "5 PRINSIP PEGANGAN" with a star icon, subtitle "Playbook Pensyarah Institusi TVET". Below, 5 vertical stacked blocks/cards with generous spacing. Block 1 (teal #0D9488): large bold "1" on left, magnifying glass icon on right, text "Fahami sebelum bertindak." with smaller subtitle "Jangan pilih intervensi sebelum membuat diagnosis." Block 2 (coral #F97316): bold "2", clipboard icon, text "Kumpul bukti, bukan andaian." subtitle "Tanpa evidence, refleksi hanyalah tekaan." Block 3 (amber #F59E0B): bold "3", stairs/steps icon, text "Mula kecil, naik bila perlu." subtitle "Peringkat 1 sebelum 2 sebelum 3." Block 4 (slate #334155): bold "4", mirror icon, text "Refleksi ialah tabiat, bukan tugasan." subtitle "Lima minit selepas kelas mengubah satu semester." Block 5 (green #10B981): bold "5", rocket icon, text "Teknologi mempercepatkan, bukan menggantikan." subtitle "Alat digital memperkukuh keputusan profesional anda." Footer: "© 2026 Institusi TVET". White background between blocks. Aspect ratio 1:1.414</div>
+</div>
+</div>
+
+<div style="margin:1rem 0;">
+<div style="background:var(--teal-light);border-radius:8px;padding:0.8rem 1.2rem;margin-bottom:0.5rem;border-left:4px solid var(--teal);"><strong style="color:var(--teal-dark);">1. Fahami sebelum bertindak.</strong> Jangan pilih intervensi sebelum membuat diagnosis.</div>
+<div style="background:var(--coral-light);border-radius:8px;padding:0.8rem 1.2rem;margin-bottom:0.5rem;border-left:4px solid var(--coral);"><strong style="color:#C2410C;">2. Kumpul bukti, bukan andaian.</strong> Tanpa bukti, refleksi hanyalah tekaan.</div>
+<div style="background:var(--amber-light);border-radius:8px;padding:0.8rem 1.2rem;margin-bottom:0.5rem;border-left:4px solid var(--amber);"><strong style="color:#92400E;">3. Mula kecil, naik bila perlu.</strong> Peringkat 1 sebelum 2 sebelum 3.</div>
+<div style="background:var(--slate-light);border-radius:8px;padding:0.8rem 1.2rem;margin-bottom:0.5rem;border-left:4px solid var(--slate);"><strong style="color:var(--slate);">4. Refleksi ialah tabiat, bukan tugasan.</strong> Lima minit selepas kelas mengubah satu semester.</div>
+<div style="background:#ECFDF5;border-radius:8px;padding:0.8rem 1.2rem;border-left:4px solid var(--green);"><strong style="color:#166534;">5. Teknologi mempercepatkan, bukan menggantikan.</strong> Alat digital memperkukuh keputusan profesional anda.</div>
+</div>
+
+<div class="callout callout-pause">
+<div class="callout-title"><span class="callout-icon">⏸️</span> Berhenti Sejenak</div>
+<p>Bayangkan diri anda pada hujung semester ini. Apakah satu perkara yang anda harap anda sudah mula lakukan sekarang? Mulakan sekarang.</p>
+</div>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="toolkit">
+<!-- TOOLKIT PRAKTIS -->
+<!-- ============================================================ -->
+<div class="chapter-header" style="background:linear-gradient(135deg, var(--slate) 0%, #475569 100%);">
+<div class="chapter-number" style="color:rgba(255,255,255,0.3);">TK</div>
+<h1 style="color:white;">Toolkit Praktis<br>Pensyarah</h1>
+<p class="chapter-subtitle" style="color:rgba(255,255,255,0.7);">Alat siap guna untuk bermula hari ini</p>
+
+</div>
+
+<h2 style="color:var(--teal-dark);border-bottom:2px solid var(--teal);padding-bottom:0.5rem;">TK-1: Template Exit Ticket</h2>
+<div class="toolkit-template" style="background:var(--bg-subtle);border-radius:12px;padding:1.5rem;margin:1rem 0;border:1px solid #E2E8F0;">
+<p style="font-weight:700;color:var(--teal-dark);margin-bottom:0.5rem;">Kursus: _____________ &nbsp;&nbsp; Tarikh: _____________</p>
+<div style="margin:0.8rem 0;">
+<p style="font-weight:600;margin-bottom:0.3rem;">1. Satu perkara yang saya faham hari ini:</p>
+<div style="border-bottom:1px dashed #CBD5E1;height:2rem;"></div>
+<div style="margin:0.8rem 0;">
+<p style="font-weight:600;margin-bottom:0.3rem;">2. Satu perkara yang masih mengelirukan saya:</p>
+<div style="border-bottom:1px dashed #CBD5E1;height:2rem;"></div>
+</div>
+<div style="margin:0.8rem 0;">
+<p style="font-weight:600;margin-bottom:0.3rem;">3. Terangkan konsep hari ini dalam satu ayat mudah:</p>
+<div style="border-bottom:1px dashed #CBD5E1;height:2rem;"></div>
+</div>
+</div>
+
+<h2 style="color:var(--teal-dark);border-bottom:2px solid var(--teal);padding-bottom:0.5rem;margin-top:2rem;">TK-2: Template Log Refleksi Pensyarah</h2>
+<div class="toolkit-template" style="background:var(--bg-subtle);border-radius:12px;padding:1.5rem;margin:1rem 0;border:1px solid #E2E8F0;">
+<p style="font-weight:700;color:var(--teal-dark);margin-bottom:0.5rem;">Tarikh: _____________ &nbsp;&nbsp; Topik: _____________</p>
+<div style="margin:0.8rem 0;">
+<p style="font-weight:600;margin-bottom:0.3rem;">1. Apakah bukti yang saya kumpulkan hari ini?</p>
+<div style="border-bottom:1px dashed #CBD5E1;height:2rem;"></div>
+</div>
+<div style="margin:0.8rem 0;">
+<p style="font-weight:600;margin-bottom:0.3rem;">2. Apa yang data itu tunjukkan?</p>
+<div style="border-bottom:1px dashed #CBD5E1;height:2rem;"></div>
+</div>
+<div style="margin:0.8rem 0;">
+<p style="font-weight:600;margin-bottom:0.3rem;">3. Apa perlu diubah untuk kelas seterusnya?</p>
+<div style="border-bottom:1px dashed #CBD5E1;height:2rem;"></div>
+</div>
+<div style="margin:0.8rem 0;">
+<p style="font-weight:600;margin-bottom:0.3rem;">4. Lensa mana yang paling relevan? (A / B / C / D)</p>
+<div style="border-bottom:1px dashed #CBD5E1;height:2rem;"></div>
+</div>
+</div>
+
+</div>
+
+<h2 style="color:var(--teal-dark);border-bottom:2px solid var(--teal);padding-bottom:0.5rem;">TK-3: Senarai Semak Diagnosis Mingguan</h2>
+<div class="toolkit-template" style="background:var(--bg-subtle);border-radius:12px;padding:1.5rem;margin:1rem 0;border:1px solid #E2E8F0;">
+<table style="width:100%;font-size:0.85rem;">
+<tr><th style="text-align:left;width:70%;">Item</th><th style="text-align:center;">✓</th></tr>
+<tr><td>Saya tahu topik mana pelajar paling lemah minggu ini</td><td style="text-align:center;">☐</td></tr>
+<tr><td>Saya ada bukti (bukan andaian) untuk perkara di atas</td><td style="text-align:center;">☐</td></tr>
+<tr><td>Saya sudah kenal pasti lensa dominan</td><td style="text-align:center;">☐</td></tr>
+<tr><td>Saya sudah pilih satu intervensi untuk minggu depan</td><td style="text-align:center;">☐</td></tr>
+<tr><td>Saya isi log refleksi sekurang-kurangnya sekali</td><td style="text-align:center;">☐</td></tr>
+</table>
+
+<h2 style="color:var(--teal-dark);border-bottom:2px solid var(--teal);padding-bottom:0.5rem;margin-top:2rem;">TK-4: Contoh Arahan AI untuk Pensyarah</h2>
+<div class="ai-prompt-box" style="background:var(--teal-light);border-radius:12px;padding:1.5rem;margin:0.8rem 0;border-left:4px solid var(--teal);">
+<p style="font-weight:700;font-size:0.85rem;color:var(--teal-dark);margin-bottom:0.5rem;">Menjana Soalan Retrieval:</p>
+<p style="font-size:0.82rem;font-style:italic;margin:0;">"Bina 10 soalan retrieval practice untuk topik [X] pada aras Bloom C2 dan C3. Kursus: [nama kursus]. Soalan mestilah ringkas, boleh dijawab tanpa nota dalam 30 saat."</p>
+</div>
+<div class="ai-prompt-box" style="background:var(--coral-light);border-radius:12px;padding:1.5rem;margin:0.8rem 0;border-left:4px solid var(--coral);">
+<p style="font-weight:700;font-size:0.85rem;color:#C2410C;margin-bottom:0.5rem;">Menganalisis Data Formatif:</p>
+<p style="font-size:0.82rem;font-style:italic;margin:0;">"Saya ada data kuiz mingguan 4 minggu. Bantu saya kenal pasti: (1) topik paling lemah, (2) corak salah faham, (3) cadangan intervensi Peringkat 1."</p>
+</div>
+<div class="ai-prompt-box" style="background:var(--amber-light);border-radius:12px;padding:1.5rem;margin:0.8rem 0;border-left:4px solid var(--amber);">
+<p style="font-weight:700;font-size:0.85rem;color:#92400E;margin-bottom:0.5rem;">Menulis Refleksi CQI:</p>
+<p style="font-size:0.82rem;font-style:italic;margin:0;">"Berdasarkan log refleksi saya [tampalkan log], tulis satu perenggan CQI berasaskan bukti menggunakan format: Berdasarkan [bukti], [peratusan] pelajar menunjukkan [masalah]. Tindakan: [intervensi] bermula [bila]. Jangan cipta data yang tidak diberikan."</p>
+</div>
+
+<h2 style="color:var(--teal-dark);border-bottom:2px solid var(--teal);padding-bottom:0.5rem;margin-top:2rem;">TK-5: Jadual Intervensi Peringkat 1 (Cadangan 8 Minggu)</h2>
+<table style="font-size:0.8rem;">
+<tr><th>Minggu</th><th>Tindakan</th><th>Bukti Dikumpul</th></tr>
+<tr><td>1</td><td>Tiket Keluar pertama</td><td>Data garis dasar</td></tr>
+<tr><td>2</td><td>Mula Retrieval Starter</td><td>Exit Ticket #2</td></tr>
+<tr><td>3</td><td>Tambah soalan "kenapa"</td><td>Kuiz formatif #1</td></tr>
+<tr><td>4</td><td>Semak data 3 minggu</td><td>Log refleksi</td></tr>
+<tr><td>5–6</td><td>Laraskan berdasarkan corak</td><td>Kuiz formatif #2</td></tr>
+<tr><td>7–8</td><td>Bandingkan garis dasar dengan keadaan semasa</td><td>Data perbandingan</td></tr>
+</table>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="penutup">
+<!-- PENUTUP -->
+<!-- ============================================================ -->
+<div class="chapter-header" style="background:linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 50%, var(--coral) 100%);">
+<div class="chapter-number" style="color:rgba(255,255,255,0.3);">✦</div>
+<h1 style="color:white;">Penutup</h1>
+<p class="chapter-subtitle" style="color:rgba(255,255,255,0.7);">Surat Kepada Pensyarah</p>
+
+</div>
+
+<div class="surat-box" style="background:var(--bg-subtle);border-radius:16px;padding:2rem 2.5rem;margin:1rem 0;border:1px solid #E2E8F0;">
+<p style="font-style:italic;color:var(--slate);margin-bottom:1rem;">Kepada pensyarah yang membaca ini,</p>
+
+<p>Anda sibuk. Anda mengajar, menilai, mengisi borang, menghadiri mesyuarat. Anda tidak mempunyai masa untuk membaca buku tebal tentang pedagogi.</p>
+
+<p>Tetapi anda membaca ini. Dan itu sudah bermakna sesuatu.</p>
+
+<p>Playbook ini tidak meminta anda menjadi pensyarah sempurna. Ia tidak meminta anda merombak silibus atau belajar teknologi baru semalaman. Ia hanya meminta anda melakukan satu perkara:</p>
+
+<p style="font-size:1.15rem;font-weight:700;color:var(--teal-dark);text-align:center;margin:1.5rem 0;"><em>Tanya soalan yang betul, dan dengar jawapan pelajar anda.</em></p>
+
+<p>Puan Aisyah tidak luar biasa. Dia seorang pensyarah biasa yang mula bertanya <em>"kenapa?"</em> — dan tidak berhenti bertanya.</p>
+
+<p>Anda juga boleh bermula hari ini. Bukan dengan merombak segalanya. Tetapi dengan satu Exit Ticket. Satu soalan "kenapa" selepas amali. Satu nota dalam log refleksi.</p>
+
+<p>Lima minit. Itu sahaja yang diperlukan untuk mengubah satu semester.</p>
+
+<p style="font-style:italic;color:var(--slate);margin-top:1.5rem;text-align:right;">Dengan hormat,<br>Untuk semua pensyarah institusi TVET</p>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="rujukan">
+<!-- RUJUKAN -->
+<!-- ============================================================ -->
+<h2 style="color:var(--teal-dark);border-bottom:3px solid var(--teal);padding-bottom:0.5rem;margin-bottom:1.5rem;">Rujukan</h2>
+
+<div style="font-size:0.82rem;line-height:1.7;">
+<p>Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001). <em>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives</em> (Abridged ed.). Longman.</p>
+<p>Bandura, A. (1997). <em>Self-efficacy: The exercise of control.</em> Freeman.</p>
+<p>Biggs, J. (1996). Enhancing teaching through constructive alignment. <em>Higher Education, 32</em>(3), 347–364. <a href="https://doi.org/10.1007/BF00138871" target="_blank" rel="noopener">https://doi.org/10.1007/BF00138871</a></p>
+<p>Black, P., &amp; Wiliam, D. (1998). Assessment and classroom learning. <em>Assessment in Education: Principles, Policy &amp; Practice, 5</em>(1), 7–74. <a href="https://doi.org/10.1080/0969595980050102" target="_blank" rel="noopener">https://doi.org/10.1080/0969595980050102</a></p>
+<p>Chi, M. T. H., &amp; Wylie, R. (2014). The ICAP framework: Linking cognitive engagement to active learning outcomes. <em>Educational Psychologist, 49</em>(4), 219–243. <a href="https://doi.org/10.1080/00461520.2014.965823" target="_blank" rel="noopener">https://doi.org/10.1080/00461520.2014.965823</a></p>
+<p>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. <em>Psychological Science in the Public Interest, 14</em>(1), 4–58. <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">https://doi.org/10.1177/1529100612453266</a></p>
+<p>Hattie, J. (2009). <em>Visible learning: A synthesis of over 800 meta-analyses relating to achievement.</em> Routledge.</p>
+<p>Lave, J., & Wenger, E. (1991). <em>Situated learning: Legitimate peripheral participation.</em> Cambridge University Press.</p>
+<p>Perkins, D. N., &amp; Salomon, G. (1992). Transfer of learning. In T. Husén &amp; T. N. Postlethwaite (Eds.), <em>International encyclopedia of education</em> (2nd ed.). Pergamon Press.</p>
+<p>Rittle-Johnson, B., Schneider, M., &amp; Star, J. R. (2015). Not a one-way street: Bidirectional relations between procedural and conceptual knowledge of mathematics. <em>Educational Psychology Review, 27</em>(4), 587–597. <a href="https://doi.org/10.1007/s10648-015-9302-x" target="_blank" rel="noopener">https://doi.org/10.1007/s10648-015-9302-x</a></p>
+<p>Roediger, H. L., III, &amp; Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <em>Psychological Science, 17</em>(3), 249–255. <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">https://doi.org/10.1111/j.1467-9280.2006.01693.x</a></p>
+<p>Schön, D. A. (1983). <em>The reflective practitioner.</em> Basic Books.</p>
+<p>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science, 12</em>(2), 257–285. <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener">https://doi.org/10.1207/s15516709cog1202_4</a></p>
+<p>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. <em>Educational Psychology Review, 31</em>, 261–292. <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener">https://doi.org/10.1007/s10648-019-09465-5</a></p>
+
+</div>
+
+<!-- ============================================================ -->
+</section>
+<section id="nota-akhir">
+<!-- NOTA AKHIR -->
+<!-- ============================================================ -->
+<p style="font-size:1.4rem;font-weight:800;color:var(--teal-dark);margin-bottom:0.5rem;">PLAYBOOK PENSYARAH INSTITUSI TVET</p>
+<p style="font-size:0.95rem;color:var(--slate);margin-bottom:2rem;">Menghubungkan Kemahiran Praktikal<br>dengan Kejayaan Teori</p>
+<div style="width:60px;height:3px;background:var(--coral);border-radius:2px;margin-bottom:2rem;"></div>
+<p style="font-size:0.8rem;color:#94A3B8;">© 2026 Institusi TVET</p>
+<p style="font-size:0.75rem;color:#CBD5E1;margin-top:0.5rem;">Edisi Pertama — Terbitan Dalaman</p>
+<div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(148,163,184,0.2);">
+<p style="font-size:0.72rem;color:#94A3B8;margin:0;">Direka dan dibangunkan oleh</p>
+<p style="font-size:0.85rem;color:var(--teal);font-weight:600;margin:0.3rem 0 0.2rem;">Farah Suhana Mansor</p>
+<p style="font-size:0.68rem;color:#CBD5E1;margin:0;">Pembangunan visual dan teknikal dibantu teknologi AI</p>
+</div>
+
+
+</section>
+
+<!-- ========================================
+     JAVASCRIPT — BOOK MODE
+     ======================================== -->
+<script>
+// --- Accessibility Modes ---
+(function() {
+  var html = document.documentElement;
+  var toggle = document.getElementById('a11y-toggle');
+  var panel = document.getElementById('a11y-panel');
+  var closeBtn = document.getElementById('a11y-close');
+  var resetBtn = document.getElementById('a11y-reset');
+  var statusEl = document.getElementById('a11y-status');
+  var controls = Array.from(document.querySelectorAll('[data-a11y-setting]'));
+  var labels = { text:'Teks besar', dyslexia:'Mod mesra disleksia', contrast:'Kontras tinggi', focus:'Fokus bacaan', motion:'Kurangkan pergerakan' };
+  function loadSettings(){ try{return JSON.parse(localStorage.getItem('playbook-a11y')||'{}');}catch(e){return {};} }
+  function applySetting(n,on,say){
+    if(n==='text'){if(on)html.setAttribute('data-a11y-text','large');else html.removeAttribute('data-a11y-text');}
+    else{var a='data-a11y-'+n;if(on)html.setAttribute(a,n==='motion'?'reduce':'true');else html.removeAttribute(a);}
+    var c=document.querySelector('[data-a11y-setting="'+n+'"]');if(c)c.checked=on;
+    if(say)statusEl.textContent=labels[n]+(on?' diaktifkan.':' dinyahaktifkan.');
+  }
+  function saveSettings(){var s={};controls.forEach(function(c){s[c.dataset.a11ySetting]=c.checked;});localStorage.setItem('playbook-a11y',JSON.stringify(s));}
+  function openPanel(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');closeBtn.focus();}
+  function closePanel(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}
+  var saved=loadSettings();
+  controls.forEach(function(c){var n=c.dataset.a11ySetting;applySetting(n,Boolean(saved[n]),false);c.addEventListener('change',function(){applySetting(n,c.checked,true);saveSettings();});});
+  toggle.addEventListener('click',function(){panel.hidden?openPanel():closePanel();});
+  closeBtn.addEventListener('click',closePanel);
+  resetBtn.addEventListener('click',function(){controls.forEach(function(c){applySetting(c.dataset.a11ySetting,false,false);});localStorage.removeItem('playbook-a11y');statusEl.textContent='Semua tetapan kebolehcapaian telah ditetapkan semula.';});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closePanel();});
+})();
+
+// --- Dark Mode ---
+(function(){
+  var html=document.documentElement,btn=document.getElementById('theme-toggle'),stored=localStorage.getItem('playbook-theme');
+  if(stored)html.setAttribute('data-theme',stored);
+  btn.addEventListener('click',function(){var c=html.getAttribute('data-theme'),n=c==='dark'?'light':'dark';html.setAttribute('data-theme',n);localStorage.setItem('playbook-theme',n);});
+})();
+
+// --- Sidebar Toggle (Mobile) ---
+(function(){
+  var hamburger=document.getElementById('hamburger'),sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay');
+  function tog(){sidebar.classList.toggle('open');hamburger.classList.toggle('open');overlay.classList.toggle('show');hamburger.setAttribute('aria-expanded',sidebar.classList.contains('open')?'true':'false');}
+  hamburger.addEventListener('click',tog);
+  overlay.addEventListener('click',tog);
+})();
+
+// --- Prompt Toggle ---
+function togglePrompt(id){var el=document.getElementById(id);if(el)el.classList.toggle('show');}
+
+// =============================================
+//  BOOK-MODE NAVIGATION
+// =============================================
+(function(){
+  var sections = Array.from(document.querySelectorAll('.content-wrapper > section[id]'));
+  var navLinks = Array.from(document.querySelectorAll('.sidebar-nav a'));
+  var progressBar = document.getElementById('page-progress-bar');
+  var hamburger = document.getElementById('hamburger');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var currentIndex = 0;
+
+  // Map section ids → sidebar labels
+  var sectionLabels = {};
+  navLinks.forEach(function(a){
+    var id = a.getAttribute('href').replace('#','');
+    sectionLabels[id] = a.textContent.trim();
+  });
+
+  // Build prev/next nav for each section
+  sections.forEach(function(sec, i){
+    var nav = document.createElement('div');
+    nav.className = 'page-nav';
+
+    var prevBtn = document.createElement('button');
+    prevBtn.className = 'page-nav-btn' + (i===0?' disabled':'');
+    prevBtn.innerHTML = '<span class="arrow">&#8592;</span> ' + (i>0 ? (sectionLabels[sections[i-1].id]||'Sebelum') : 'Sebelum');
+    prevBtn.setAttribute('aria-label','Halaman sebelumnya');
+    prevBtn.addEventListener('click', function(){ if(i>0) goTo(i-1); });
+
+    var indicator = document.createElement('span');
+    indicator.className = 'page-nav-label';
+    indicator.textContent = (i+1) + ' / ' + sections.length;
+
+    var nextBtn = document.createElement('button');
+    nextBtn.className = 'page-nav-btn' + (i===sections.length-1?' disabled':'');
+    nextBtn.innerHTML = (i<sections.length-1 ? (sectionLabels[sections[i+1].id]||'Seterusnya') : 'Seterusnya') + ' <span class="arrow">&#8594;</span>';
+    nextBtn.setAttribute('aria-label','Halaman seterusnya');
+    nextBtn.addEventListener('click', function(){ if(i<sections.length-1) goTo(i+1); });
+
+    nav.appendChild(prevBtn);
+    nav.appendChild(indicator);
+    nav.appendChild(nextBtn);
+    sec.appendChild(nav);
+  });
+
+  // Core navigation
+  function goTo(index){
+    if(index<0||index>=sections.length) return;
+    sections[currentIndex].classList.remove('active-page');
+    currentIndex = index;
+    sections[currentIndex].classList.add('active-page');
+
+    // Sidebar active state
+    navLinks.forEach(function(a){ a.classList.remove('active'); });
+    var targetId = sections[currentIndex].id;
+    navLinks.forEach(function(a){
+      if(a.getAttribute('href')==='#'+targetId) a.classList.add('active');
+    });
+
+    // Progress bar
+    progressBar.style.width = ((currentIndex+1)/sections.length*100)+'%';
+
+    // Scroll to top
+    window.scrollTo({top:0});
+    document.getElementById('kandungan-utama').scrollTop = 0;
+
+    // Remember page
+    localStorage.setItem('playbook-page', targetId);
+
+    // Close mobile sidebar
+    if(window.innerWidth<=860){
+      sidebar.classList.remove('open');
+      hamburger.classList.remove('open');
+      overlay.classList.remove('show');
+      hamburger.setAttribute('aria-expanded','false');
+    }
+  }
+
+  // Sidebar clicks → page switch
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = a.getAttribute('href').replace('#','');
+      var idx = -1;
+      for(var j=0;j<sections.length;j++){ if(sections[j].id===id){idx=j;break;} }
+      if(idx>=0) goTo(idx);
+    });
+  });
+
+  // Keyboard nav (← →)
+  document.addEventListener('keydown', function(e){
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();goTo(currentIndex+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(currentIndex-1);}
+  });
+
+  // Restore last page or start at cover
+  var startIdx = 0;
+  var savedPage = localStorage.getItem('playbook-page');
+  if(savedPage){for(var k=0;k<sections.length;k++){if(sections[k].id===savedPage){startIdx=k;break;}}}
+  if(window.location.hash){var hid=window.location.hash.replace('#','');for(var m=0;m<sections.length;m++){if(sections[m].id===hid){startIdx=m;break;}}}
+  goTo(startIdx);
+
+  // --- Reading Progress Tracker ---
+  var visited = JSON.parse(localStorage.getItem('playbook-visited') || '{}');
+  var totalSections = sections.length;
+  var readingLabel = document.getElementById('reading-label');
+  var statFill = document.getElementById('stat-fill');
+
+  function updateReadingStats(){
+    var count = Object.keys(visited).length;
+    if(readingLabel) readingLabel.textContent = 'Bacaan: ' + count + ' / ' + totalSections;
+    if(statFill) statFill.style.width = (count/totalSections*100) + '%';
+  }
+
+  // Mark current section as visited after 3 seconds
+  var visitTimer = null;
+  function trackVisit(){
+    clearTimeout(visitTimer);
+    visitTimer = setTimeout(function(){
+      var id = sections[currentIndex].id;
+      if(!visited[id]){
+        visited[id] = true;
+        localStorage.setItem('playbook-visited', JSON.stringify(visited));
+        updateReadingStats();
+      }
+    }, 3000);
+  }
+
+  // Hook into goTo
+  var origGoTo = goTo;
+  goTo = function(idx){
+    origGoTo(idx);
+    trackVisit();
+  };
+
+  updateReadingStats();
+  trackVisit();
+})();
+</script>
+</div><!-- /content-wrapper -->
+</main><!-- /main-content -->
+</body>
+</html>
